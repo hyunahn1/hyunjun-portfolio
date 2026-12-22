@@ -97,6 +97,49 @@ export default function Home() {
             ))}
           </Section>
 
+          <Section {...section.education}>
+            {education.map((item) => (
+              <div key={item.school} className="entry" data-reveal="body">
+                <div className="entry-key">{item.period}</div>
+                <div>
+                  <h3 className="entry-title">{item.school}</h3>
+                  <p className="entry-sub">{item.detail}</p>
+                  {item.bullets?.map((line) => (
+                    <p key={line} className="prose-ko mt-3 text-[1.0625rem]">
+                      {line}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </Section>
+
+          <Section {...section.curriculum}>
+            <p className="prose-ko max-w-[62ch] text-[1.1875rem]" data-reveal="body">
+              {curriculumIntro}
+            </p>
+
+            <a
+              href="https://github.com/hyunahn1"
+              target="_blank"
+              rel="noreferrer"
+              className="text-link mt-4 inline-block"
+            >
+              GitHub 저장소
+            </a>
+
+            <div className="mt-10">
+              {curriculum.map((group) => (
+                <div key={group.group} className="entry" data-reveal="body">
+                  <div className="entry-key">{group.group}</div>
+                  <p className="prose-ko text-[1.0625rem]">
+                    {group.items.map((c) => `${c.name} (${c.ko})`).join(", ")}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </Section>
+
           <Section {...section.about}>
             <div className="max-w-[62ch] space-y-6">
               {about.map((para) => (
@@ -141,44 +184,6 @@ export default function Home() {
                 </div>
               </div>
             ))}
-          </Section>
-
-          <Section {...section.education}>
-            {education.map((item) => (
-              <div key={item.school} className="entry" data-reveal="body">
-                <div className="entry-key">{item.period}</div>
-                <div>
-                  <h3 className="entry-title">{item.school}</h3>
-                  <p className="entry-sub">{item.detail}</p>
-                </div>
-              </div>
-            ))}
-          </Section>
-
-          <Section {...section.curriculum}>
-            <p className="prose-ko max-w-[62ch] text-[1.1875rem]" data-reveal="body">
-              {curriculumIntro}
-            </p>
-
-            <a
-              href="https://github.com/hyunahn1"
-              target="_blank"
-              rel="noreferrer"
-              className="text-link mt-4 inline-block"
-            >
-              GitHub 저장소
-            </a>
-
-            <div className="mt-10">
-              {curriculum.map((group) => (
-                <div key={group.group} className="entry" data-reveal="body">
-                  <div className="entry-key">{group.group}</div>
-                  <p className="prose-ko text-[1.0625rem]">
-                    {group.items.map((c) => `${c.name} (${c.ko})`).join(", ")}
-                  </p>
-                </div>
-              ))}
-            </div>
           </Section>
 
           <Section {...section.contact}>

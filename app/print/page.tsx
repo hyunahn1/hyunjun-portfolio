@@ -136,6 +136,33 @@ export default function PrintPage() {
         </div>
       </Section>
 
+      <Section title="학업 및 교육 활동">
+        <div className="mt-3">
+          {education.map((item) => (
+            <Row key={item.school} left={item.period}>
+              <h3 className="text-[10pt] font-bold">{item.school}</h3>
+              <p className="text-[8.5pt] font-medium">{item.detail}</p>
+              {item.bullets?.map((line) => (
+                <p key={line} className="prose-ko mt-1 text-[9pt] leading-[1.55]">{line}</p>
+              ))}
+            </Row>
+          ))}
+        </div>
+      </Section>
+
+      <Section title="42 과제">
+        <p className="prose-ko mt-3 max-w-[160mm] text-[9pt] leading-[1.6]">{curriculumIntro}</p>
+        <div className="mt-3">
+          {curriculum.map((group) => (
+            <Row key={group.group} left={group.group}>
+              <p className="prose-ko text-[9pt] leading-[1.6]">
+                {group.items.map((c) => `${c.name} (${c.ko})`).join(", ")}
+              </p>
+            </Row>
+          ))}
+        </div>
+      </Section>
+
       <Section title="기술">
         <div className="mt-3">
           {skills.map((group) => (
@@ -173,30 +200,6 @@ export default function PrintPage() {
                   ))}
                 </div>
               )}
-            </Row>
-          ))}
-        </div>
-      </Section>
-
-      <Section title="42 과제">
-        <p className="prose-ko mt-3 max-w-[160mm] text-[9pt] leading-[1.6]">{curriculumIntro}</p>
-        <div className="mt-3">
-          {curriculum.map((group) => (
-            <Row key={group.group} left={group.group}>
-              <p className="prose-ko text-[9pt] leading-[1.6]">
-                {group.items.map((c) => `${c.name} (${c.ko})`).join(", ")}
-              </p>
-            </Row>
-          ))}
-        </div>
-      </Section>
-
-      <Section title="학력">
-        <div className="mt-3">
-          {education.map((item) => (
-            <Row key={item.school} left={item.period}>
-              <h3 className="text-[10pt] font-bold">{item.school}</h3>
-              <p className="text-[8.5pt] font-medium">{item.detail}</p>
             </Row>
           ))}
         </div>

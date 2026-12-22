@@ -4,11 +4,15 @@ import { useEffect, useState } from "react";
 
 type Phase = "loading" | "exiting" | "done";
 
+// 상세 페이지에서 돌아올 때는 첫 화면 효과를 다시 틀지 않는다.
+let played = false;
+
 export function IntroLoader() {
   const [count, setCount] = useState(1);
-  const [phase, setPhase] = useState<Phase>("loading");
+  const [phase, setPhase] = useState<Phase>(played ? "done" : "loading");
 
   useEffect(() => {
+    if (played) return;
     const root = document.documentElement;
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -26,7 +30,7 @@ export function IntroLoader() {
       return () => cancelAnimationFrame(readyFrame);
     }
 
-    const duration = 2300;
+    const duration = 1100;
     const startedAt = performance.now();
     let animationFrame = 0;
     let exitTimer = 0;
@@ -47,6 +51,7 @@ export function IntroLoader() {
         setPhase("exiting");
         root.classList.add("intro-ready");
         doneTimer = window.setTimeout(() => {
+          played = true;
           setPhase("done");
           root.classList.remove("intro-lock");
         }, 1580);

@@ -57,6 +57,9 @@ export type Project = {
   /** 케이스 스터디에서 spec 줄마다 띄울 화면. 숫자는 media 순서, "pay"는 결제 체험. */
   stage?: (number | "pay")[];
   code: string;
+  /** 상세 페이지 주소(/work/<slug>)와 첫 페이지 카드. 없으면 화면에 내지 않는다. */
+  slug?: string;
+  card?: { name: string; text: string; result: string; cover: number[]; photo?: boolean };
   org: string;
   title: string;
   titleEn: string;
@@ -70,6 +73,14 @@ export type Project = {
 export const projects: Project[] = [
   {
     code: "PRJ-09",
+    slug: "company-store",
+    card: {
+      name: "자사몰 전환",
+      text: "외부 쇼핑몰에 있던 회원, 주문, 적립금을 회사가 직접 관리하는 시스템으로 옮기고 있습니다.",
+      result: "전환 리허설을 두 차례 마치고 오픈을 준비하고 있습니다.",
+      cover: [0],
+      photo: true,
+    },
     org: "만월회 · B2B 쇼핑몰 · 2026.11 인계 — 운영 전환 준비 중",
     title: "자사몰 전환 — 회사가 직접 운영하는 주문 시스템 만들기",
     titleEn: "Commerce Migration — Moving a B2B Store off a Hosted Platform",
@@ -162,6 +173,14 @@ export const projects: Project[] = [
   },
   {
     code: "PRJ-01",
+    slug: "trend-radar",
+    card: {
+      name: "트렌드 레이더",
+      text: "새로 등장한 디저트를 찾아 유행이 오르는지 식는지 매일 추적합니다.",
+      result: "겹겹이 찹쌀떡을 처음 찾은 뒤 한 달이 지나기 전에 검색량이 떡볶이와 비슷해졌습니다.",
+      cover: [0],
+      photo: true,
+    },
     org: "만월회 · 사내 AI 시스템 · 2026.09 — 운영 중",
     title: "트렌드 레이더 — 다음에 유행할 디저트 찾기",
     titleEn: "Trend Radar — Early Detection of Emerging F&B Trends with Distilled LLMs",
@@ -245,6 +264,13 @@ export const projects: Project[] = [
   },
   {
     code: "PRJ-02",
+    slug: "reorder-forecast",
+    card: {
+      name: "재구매 예측",
+      text: "매장마다 재료를 다시 살 때를 예측해 앱으로 먼저 알려 줍니다.",
+      result: "예측일과 실제 주문일의 평균 차이는 5.56일입니다. 단순한 방식은 8.44일이었습니다(과거 주문 검증).",
+      cover: [0],
+    },
     org: "만월회 · 사내 AI 시스템 · 2026.09 — 운영 중",
     title: "재구매 예측 — 재료를 다시 살 때를 먼저 알려 주기",
     titleEn: "Reorder Forecasting — When Will a Store Buy Again?",
@@ -329,6 +355,14 @@ export const projects: Project[] = [
   },
   {
     code: "PRJ-03",
+    slug: "truck-parking",
+    card: {
+      name: "아우토반 트럭 주차 예측",
+      text: "트럭이 휴게소에 도착할 때 자리가 있을지 미리 알려 줍니다.",
+      result: "데이터 수집부터 예측 모델, 앱까지 이어서 만들었습니다.",
+      cover: [0],
+      photo: true,
+    },
     org: "42 Wolfsburg · Applied Deep Learning · 2026.03 — 2026.06",
     title: "아우토반 트럭 주차 예측 — 도착했을 때 자리가 있을까",
     titleEn: "Autobahn Truck Parking Availability Prediction",
@@ -397,6 +431,13 @@ export const projects: Project[] = [
   },
   {
     code: "PRJ-04",
+    slug: "dessert-map",
+    card: {
+      name: "디저트맵",
+      text: "유행하는 디저트를 주변 어느 매장에서 파는지 알려 줍니다.",
+      result: "혼자 기획하고 개발해 App Store와 Google Play에 출시했습니다.",
+      cover: [0, 1],
+    },
     org: "만월회 · 모바일 앱 · 2026.09 — 출시·운영 중",
     title: "디저트맵 — 그 디저트, 어디서 팔지?",
     titleEn: "Dessert Map — Finding Where Trending Desserts Are Sold",
@@ -474,6 +515,13 @@ export const projects: Project[] = [
   },
   {
     code: "PRJ-05",
+    slug: "manwol-check",
+    card: {
+      name: "만월체크",
+      text: "매장을 관리하는 앱에서 필요한 재료까지 바로 살 수 있게 했습니다.",
+      result: "하루 평균 주문이 한 달 만에 약 4배로 늘었습니다. 아직 초기 단계입니다(2026년 10월 대비 11월 1~13일).",
+      cover: [0, 1],
+    },
     org: "만월회 · 모바일 앱 · 2026.09 — 현재",
     title: "만월체크 — 매장 관리 앱에서 식자재 주문까지",
     titleEn: "Manwol Check — From Field Reports to Shipped Fixes",
@@ -562,6 +610,14 @@ export const projects: Project[] = [
   },
   {
     code: "PRJ-06",
+    slug: "digital-cockpit",
+    card: {
+      name: "디지털 콕핏",
+      text: "작은 보드 하나로 자동차 계기판, 중앙 화면, 주차 보조를 함께 돌립니다.",
+      result: "RC카에 옮겨 실제 장애물 앞에서 확인했습니다.",
+      cover: [0],
+      photo: true,
+    },
     org: "42 Wolfsburg · SEA:ME Capstone · 2026.02 — 2026.05",
     title: "디지털 콕핏 — 작은 보드 하나로 움직이는 자동차 화면",
     titleEn: "Integrated Digital Cockpit",
@@ -846,6 +902,16 @@ export const experience: Experience[] = [
     ],
   },
   {
+    org: "42 Wolfsburg SEA:ME",
+    program: "차량용 소프트웨어 연구 과정 · 폭스바겐코리아 후원",
+    period: "2026.01 — 2026.09",
+    location: "볼프스부르크, 독일",
+    bullets: [
+      "작은 보드 하나로 자동차 계기판, 중앙 화면, 주차 보조를 함께 돌리는 디지털 콕핏을 만들고 RC카에서 확인했습니다.",
+      "트럭이 휴게소에 도착할 때 자리가 있을지 예측하는 모델과 서버, 앱을 만들었습니다.",
+    ],
+  },
+  {
     org: "삼성현역사문화관",
     program: "연구원 · Researcher",
     period: "2025.03 — 2025.12",
@@ -928,7 +994,7 @@ export const skills: { group: string; items: string[] }[] = [
   },
 ];
 
-export type Education = { school: string; detail: string; period: string };
+export type Education = { school: string; detail: string; period: string; bullets?: string[] };
 
 export const education: Education[] = [
   {
@@ -938,13 +1004,15 @@ export const education: Education[] = [
   },
   {
     school: "42 Wolfsburg — SEA:ME",
-    detail: "Automotive Embedded AI · 폭스바겐코리아 후원",
-    period: "2026.01 — 2026.08",
+    detail: "Automotive Embedded AI · 폭스바겐코리아 후원 · 독일 볼프스부르크",
+    period: "2026.01 — 2026.09",
+    bullets: ["임베디드 리눅스, 가상화, 차량 통신과 딥러닝을 팀 프로젝트로 배웠습니다."],
   },
   {
     school: "42 Gyeongsan — Common Core",
-    detail: "C, C++, Unix, 알고리즘, 시스템 프로그래밍",
+    detail: "C, C++, Unix, 알고리즘, 시스템 프로그래밍 · 경북 경산",
     period: "2024.01 — 2026.01",
+    bullets: ["강의 없이 과제와 동료 평가로 배우는 과정에서 셸, 채팅 서버, 웹 서버를 직접 구현했습니다."],
   },
   { school: "영남대학교", detail: "역사학 전공 (B.A.)", period: "2018.03 — 2024.02" },
 ];
@@ -958,11 +1026,11 @@ export const about = [
 export const sections = [
   { id: "projects", index: "01", title: "Projects", ko: "프로젝트" },
   { id: "experience", index: "02", title: "Experience", ko: "경력" },
-  { id: "skills", index: "03", title: "Skills", ko: "기술" },
-  { id: "awards", index: "04", title: "Awards", ko: "수상" },
-  { id: "curriculum", index: "05", title: "42 Cursus", ko: "42 과제" },
-  { id: "education", index: "06", title: "Education", ko: "학력" },
-  { id: "about", index: "07", title: "About", ko: "소개" },
+  { id: "education", index: "03", title: "Education", ko: "학업 및 교육 활동" },
+  { id: "curriculum", index: "04", title: "42 Cursus", ko: "42 과제" },
+  { id: "about", index: "05", title: "About", ko: "소개" },
+  { id: "skills", index: "06", title: "Skills", ko: "기술" },
+  { id: "awards", index: "07", title: "Awards", ko: "수상" },
   { id: "contact", index: "08", title: "Contact", ko: "연락처" },
 ] as const;
 
@@ -1006,10 +1074,18 @@ export const cv = {
       sub: "Beverage brand and B2B platform for independent cafés · Yongin, South Korea",
       period: "Sep 2026 – Present",
       bullets: [
-        "Took over an in-house commerce platform in Nov 2026 and lead policy reconciliation, data migration, and cutover rehearsals ahead of launch, sharing infrastructure and internal integrations with a colleague",
+        "Took over an in-house commerce platform in Nov 2026; lead data migration and cutover, sharing infrastructure work with a colleague",
         "Work with operations, customer support, and accounting to turn requests into rules shared by web and app",
         "Own requirements, payments, incident response, and store releases for the Manwol Check app",
         "Run two AI systems daily (Reorder Forecasting, Trend Radar) and solo-built Dessert Map for the App Store and Google Play",
+      ],
+    },
+    {
+      title: "42 Wolfsburg SEA:ME · Automotive Software Research Program",
+      sub: "Sponsored by Volkswagen Korea · Wolfsburg, Germany",
+      period: "Jan 2026 – Sep 2026",
+      bullets: [
+        "Built an integrated digital cockpit (Xen, Yocto, Qt/QML, CAN) on a Raspberry Pi 4 and an Autobahn truck parking prediction prototype",
       ],
     },
     {
@@ -1017,7 +1093,7 @@ export const cv = {
       sub: "Gyeongsan, South Korea",
       period: "Mar 2025 – Dec 2025",
       bullets: [
-        "Managed and analyzed artifact datasets; organized and maintained collection databases for historical records and exhibition documentation",
+        "Managed and analyzed artifact datasets and maintained collection databases for historical and exhibition records",
       ],
     },
   ] as CvEntry[],
@@ -1028,8 +1104,8 @@ export const cv = {
       period: "Nov 2026 – Present",
       bullets: [
         "Took over a colleague's foundation for bringing members, orders, and rewards from a hosted store into one company-run order system shared by web and app; compared 9 policy areas and triaged 150+ gaps before adding new features",
-        "Reconciled every migrated reward balance against the source, traced mismatches to late-arriving history the balance rule had skipped, and reduced them to 0",
-        "Completed two error-free cutover rehearsals with 180+ passing integration tests; designed a gate where AI models review each other's changes before deploy",
+        "Reconciled every migrated reward balance against the source and reduced mismatches from late-arriving history to 0",
+        "Completed two error-free cutover rehearsals with 180+ passing integration tests and a cross-model AI code review gate",
       ],
     },
     {
@@ -1059,7 +1135,7 @@ export const cv = {
       bullets: [
         "Built a daily pipeline over ~150K collected posts from 6 sources (Naver blog/café, Instagram, YouTube in ko/en/ja/zh, communities), extracting newly appearing food names with a local LLM and tracking their search curves to flag trends before they go mainstream",
         "Distilled Qwen3-4B from teacher-model labels with rationales (Distilling Step-by-Step, LoRA SFT); the 7.5× smaller model beats a 30B general model on 6 of 7 judgment attributes (food F1 0.905 → 0.947, café-fit F1 0.846 → 0.942) and lifts extraction F1 0.654 → 0.747",
-        "Serves 4 vLLM containers on demand on an in-house GPU at zero external LLM API cost; captures 98% of names mentioned in 5+ posts and registered 27 of 28 real trends in the gold set",
+        "Serves 4 vLLM containers on demand on an in-house GPU at zero external LLM API cost; captures 98% of names mentioned in 5+ posts and registered most of ~30 real trends in the gold set",
         "Trend classifier on search-curve features reaches AUC 0.839 on a time-based holdout (growth-rate rule: 0.656); added source-span grounding, alias validation, and daily anomaly checks after tracing a 25× search-volume inflation to a bad alias",
       ],
     },
@@ -1097,7 +1173,7 @@ export const cv = {
     {
       title: "42 Wolfsburg – SEA:ME Program",
       sub: "Automotive Embedded AI · Sponsored by Volkswagen Korea",
-      period: "Jan 2026 – Aug 2026",
+      period: "Jan 2026 – Sep 2026",
     },
     {
       title: "42 Gyeongsan Common Core",
@@ -1112,7 +1188,7 @@ export const cv = {
       sub: "Ministry of Education, Republic of Korea",
       period: "Dec 2024",
       bullets: [
-        "Led a team with advertising agency ‘Terms One’ from concept to final presentation, architecting an ESG-focused internal software system",
+        "Led a team with ad agency ‘Terms One’ from concept to final presentation of an ESG-focused internal software system",
       ],
     },
     {
@@ -1135,7 +1211,7 @@ export const cvKo: Cv = {
     experience: "경력",
     projects: "프로젝트",
     skills: "기술",
-    education: "학력",
+    education: "학업 및 교육 활동",
     awards: "수상",
   },
   name: "안현준",
@@ -1156,6 +1232,12 @@ export const cvKo: Cv = {
         "매장 운영 앱 만월체크의 요구 정리, 결제, 장애 대응, 스토어 출시 담당",
         "재구매 예측과 트렌드 레이더를 매일 운영하고, 디저트맵을 1인 개발해 두 스토어에 출시",
       ],
+    },
+    {
+      title: "42 Wolfsburg SEA:ME · 차량용 소프트웨어 연구 과정",
+      sub: "폭스바겐코리아 후원 · 독일 볼프스부르크",
+      period: "2026.01 – 2026.09",
+      bullets: ["Raspberry Pi 4 한 대로 동작하는 디지털 콕핏(Xen, Yocto, Qt/QML, CAN)과 아우토반 트럭 주차 예측 프로토타입 개발"],
     },
     {
       title: "삼성현역사문화관 · 연구원",
@@ -1235,7 +1317,7 @@ export const cvKo: Cv = {
   ],
   education: [
     { title: "한국방송통신대학교 PRIME College", sub: "인공지능 전공 (B.S.)", period: "2026.03 – 현재" },
-    { title: "42 Wolfsburg – SEA:ME", sub: "Automotive Embedded AI · 폭스바겐코리아 후원", period: "2026.01 – 2026.08" },
+    { title: "42 Wolfsburg – SEA:ME", sub: "Automotive Embedded AI · 폭스바겐코리아 후원", period: "2026.01 – 2026.09" },
     { title: "42 Gyeongsan Common Core", sub: "C, C++, Unix, 알고리즘, 시스템 프로그래밍", period: "2024.01 – 2026.01" },
     { title: "영남대학교", sub: "역사학 전공 (B.A.)", period: "2018.03 – 2024.02" },
   ],

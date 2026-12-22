@@ -21,6 +21,7 @@ export function CaseStudy({ project }: { project: Project }) {
         {project.overview}
       </p>
       <p className="case-org">{project.org}</p>
+      {project.card && <p className="case-result">{project.card.result}</p>}
 
       <div className="case-grid">
         <div className="case-stage">
@@ -57,7 +58,7 @@ export function CaseStudy({ project }: { project: Project }) {
         <div>
           {project.spec.map((row, i) => (
             <section key={row.label} className="case-step" data-shot={shots[i]}>
-              <h4 data-reveal="row">{SPEC_LABEL[row.label] ?? row.label}</h4>
+              <h2 data-reveal="row">{SPEC_LABEL[row.label] ?? row.label}</h2>
               <div data-reveal="body">
                 {row.body.length === 1 ? (
                   <p className="prose-ko">{withoutCode(row.body[0])}</p>

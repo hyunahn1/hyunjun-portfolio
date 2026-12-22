@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" className={`${suit.variable} ${paperlogy.variable} h-full antialiased`}>
+    <html lang="ko" data-scroll-behavior="smooth" className={`${suit.variable} ${paperlogy.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

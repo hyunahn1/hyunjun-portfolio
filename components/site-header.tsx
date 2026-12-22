@@ -1,9 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { profile, sections } from "@/content/portfolio";
 
-export function SiteHeader() {
+/** solid: 첫 화면 그림이 없는 상세 페이지에서 배경을 처음부터 깐다. */
+export function SiteHeader({ solid = false }: { solid?: boolean }) {
   const [active, setActive] = useState<string>("");
   const [scrolled, setScrolled] = useState(false);
 
@@ -39,22 +41,22 @@ export function SiteHeader() {
   );
 
   return (
-    <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
+    <header className={`site-header ${solid || scrolled ? "is-scrolled" : ""}`}>
       <div className="site-header-inner">
-        <a href="#top" className="site-brand">
+        <Link href="/#top" className="site-brand">
           {profile.name}
-        </a>
+        </Link>
 
         <nav aria-label="섹션" className="site-nav">
           {primarySections.map((s) => (
-            <a
+            <Link
               key={s.id}
-              href={`#${s.id}`}
+              href={`/#${s.id}`}
               aria-current={active === s.id ? "true" : undefined}
               className={active === s.id ? "is-active" : undefined}
             >
               {s.ko}
-            </a>
+            </Link>
           ))}
         </nav>
 
