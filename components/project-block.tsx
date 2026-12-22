@@ -5,7 +5,9 @@ import { withoutCode, type Project } from "@/content/portfolio";
 export const SPEC_LABEL: Record<string, string> = {
   Problem: "문제",
   "My Role": "맡은 일",
+  Decision: "내 판단",
   Challenge: "어려웠던 점",
+  Method: "일하는 방식",
   Result: "결과",
   Focus: "집중한 부분",
 };

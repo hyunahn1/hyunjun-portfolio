@@ -19,13 +19,13 @@ const paperlogy = localFont({
 });
 
 const description =
-  "역사학을 전공하고 42에서 시스템 프로그래밍을 공부한 AI 엔지니어 안현준의 포트폴리오입니다.";
+  "현장의 문제를 듣고 매일 쓰는 시스템으로 만들어 운영하는 엔지니어 안현준의 포트폴리오입니다.";
 
 export const metadata: Metadata = {
-  title: "안현준 | AI / ML Engineer",
+  title: "안현준 | Forward Deployed Engineer",
   description,
   openGraph: {
-    title: "안현준 | AI / ML Engineer",
+    title: "안현준 | Forward Deployed Engineer",
     description,
     locale: "ko_KR",
     type: "website",

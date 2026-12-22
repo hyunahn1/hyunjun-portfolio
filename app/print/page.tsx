@@ -242,25 +242,11 @@ export default function PrintPage() {
         <p className="prose-ko mt-3 max-w-[160mm] text-[9pt] leading-[1.6]">{curriculumIntro}</p>
         <div className="mt-3">
           {curriculum.map((group) => (
-            <div key={group.group} className="avoid-break border-t border-line py-3">
-              <h3 className="text-[10pt] font-bold">{group.group}</h3>
-              <div className="mt-2 grid grid-cols-2 gap-x-8 gap-y-3">
-                {group.items.map((course) => (
-                  <div key={course.name} className="avoid-break">
-                    <h4 className="flex flex-wrap items-baseline gap-x-2">
-                      <span className="text-[9.5pt] font-bold">{course.name}</span>
-                      <span className="text-[8.5pt] font-medium">{course.ko}</span>
-                    </h4>
-                    <p className="prose-ko mt-1 text-[8.5pt] leading-[1.5]">
-                      {withoutCode(course.desc)}
-                    </p>
-                    <p className="mt-1 text-[8pt] font-medium leading-[1.5]">
-                      {course.learned.join(", ")}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <Row key={group.group} left={group.group}>
+              <p className="prose-ko text-[9pt] leading-[1.6]">
+                {group.items.map((c) => `${c.name} (${c.ko})`).join(", ")}
+              </p>
+            </Row>
           ))}
         </div>
       </Section>

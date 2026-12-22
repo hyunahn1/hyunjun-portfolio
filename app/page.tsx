@@ -59,11 +59,11 @@ export default function Home() {
               <div className="hero-lower">
                 <p className="hero-intro">{profile.heroIntro}</p>
                 <div className="hero-actions">
-                  <a href="#about" className="hero-action-primary">
-                    제 이야기 보기
-                  </a>
-                  <a href="#projects" className="hero-action-secondary">
+                  <a href="#projects" className="hero-action-primary">
                     프로젝트 보기
+                  </a>
+                  <a href="#about" className="hero-action-secondary">
+                    제 이야기 보기
                   </a>
                 </div>
               </div>
@@ -162,22 +162,11 @@ export default function Home() {
 
             <div className="mt-10">
               {curriculum.map((group) => (
-                <div key={group.group} className="course-group">
-                  <h3 className="entry-title" data-reveal="row">
-                    {group.group}
-                  </h3>
-                  <div className="mt-6 grid gap-x-10 gap-y-9 sm:grid-cols-2">
-                    {group.items.map((course) => (
-                      <div key={course.name} className="min-w-0" data-reveal="body">
-                        <h4 className="course-name">
-                          {course.name}
-                          <span>{course.ko}</span>
-                        </h4>
-                        <p className="prose-ko mt-2 text-[1.0625rem]">{withoutCode(course.desc)}</p>
-                        <p className="course-learned">{course.learned.join(", ")}</p>
-                      </div>
-                    ))}
-                  </div>
+                <div key={group.group} className="entry" data-reveal="body">
+                  <div className="entry-key">{group.group}</div>
+                  <p className="prose-ko text-[1.0625rem]">
+                    {group.items.map((c) => `${c.name} (${c.ko})`).join(", ")}
+                  </p>
                 </div>
               ))}
             </div>
