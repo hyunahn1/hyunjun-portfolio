@@ -199,7 +199,6 @@ body {
   object-position: center;
   opacity: 0.78;
   transform: scale(1.035);
-  animation: hero-focus 1.8s var(--ease-out) both;
 }
 
 .hero-canvas {
@@ -300,8 +299,8 @@ body {
 }
 
 @keyframes hero-focus {
-  from { opacity: 0; transform: scale(1.11); }
-  to { opacity: 0.78; transform: scale(1.035); }
+  from { opacity: 0; filter: blur(14px); transform: scale(1.1); }
+  to { opacity: 0.78; filter: none; transform: scale(1.035); }
 }
 
 /* --- 스크롤 장면 2: 문장이 단어 단위로 밝아진다 ------------------------ */
@@ -978,7 +977,7 @@ body {
   background: var(--color-signal);
 }
 
-/* --- Immersive loading + scroll choreography ------------------------- */
+/* --- 첫 화면: 이름이 흐려지면 그림이 또렷해지고 글자가 차례로 올라온다 --- */
 
 html.intro-lock,
 html.intro-lock body {
@@ -989,288 +988,77 @@ html.intro-lock body {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  overflow: hidden;
-  background: transparent;
-  color: #dce7ee;
+  display: grid;
+  place-items: center;
+  background: #03080d;
+  color: #fff;
+  transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.intro-loader::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-}
-
-.loader-curtain {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  background:
-    linear-gradient(rgba(220, 231, 238, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(220, 231, 238, 0.035) 1px, transparent 1px),
-    radial-gradient(circle at 50% 50%, rgba(21, 46, 67, 0.76), transparent 27%),
-    #020508;
-  background-size: 5.5vw 5.5vw, 5.5vw 5.5vw, auto, auto;
-  background-repeat: repeat, repeat, no-repeat, no-repeat;
-  transform: translateZ(0);
-  will-change: opacity;
-}
-
-.intro-loader::after {
-  z-index: 1;
-  inset: 50% auto auto 50%;
-  width: min(72vw, 70rem);
-  aspect-ratio: 1;
-  border: 1px solid rgba(220, 231, 238, 0.08);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-}
-
-.loader-aperture {
-  position: absolute;
-  z-index: 2;
-  left: 50%;
-  top: 50%;
-  width: clamp(7rem, 15vmin, 10rem);
-  aspect-ratio: 1;
-  border: 1px solid rgba(201, 230, 247, 0.72);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(244, 251, 255, 0.12), transparent 64%);
-  opacity: 0;
-  transform: translate3d(-50%, -50%, 0) scale(0.04);
-  backface-visibility: hidden;
-  will-change: transform, opacity;
-}
-
-.loader-shockwaves {
-  position: absolute;
-  z-index: 2;
-  inset: 0;
-  pointer-events: none;
-}
-
-.loader-shockwaves i {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: clamp(4.5rem, 14vmin, 9rem);
-  aspect-ratio: 1;
-  border: 1px solid rgba(202, 231, 248, 0.7);
-  border-radius: 50%;
-  opacity: 0;
-  transform: translate3d(-50%, -50%, 0) scale(0.08);
-  backface-visibility: hidden;
-  will-change: transform, opacity;
-}
-
-.loader-shockwaves i:nth-child(2) {
-  border-color: rgba(255, 91, 52, 0.58);
-}
-
-.loader-shockwaves i:nth-child(3) {
-  border-style: dashed;
-  border-color: rgba(153, 207, 239, 0.4);
-}
-
-
-.loader-count {
-  position: absolute;
-  inset: 50% auto auto 50%;
-  transform: translate(-50%, -52%);
+.intro-loader span {
   font-family: var(--font-display);
-  font-size: clamp(8rem, 27vw, 24rem);
-  font-weight: 760;
-  line-height: 0.75;
-  letter-spacing: -0.095em;
-  color: transparent;
-  -webkit-text-stroke: 1px #fff;
-  font-variant-numeric: tabular-nums;
-  z-index: 2;
-  will-change: transform, opacity;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  animation: intro-name-in 700ms var(--ease-out) both;
+  transition:
+    opacity 450ms ease,
+    filter 450ms ease,
+    transform 700ms var(--ease-out);
 }
 
-.loader-orbit {
-  position: absolute;
-  inset: 50% auto auto 50%;
-  width: min(62vw, 54rem);
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  z-index: 2;
-  will-change: transform, opacity;
-}
-
-.loader-orbit i {
-  position: absolute;
-  inset: 0;
-  border: 1px solid rgba(131, 168, 197, 0.12);
-  border-radius: 50%;
-  animation: loader-orbit 8s linear infinite;
-}
-
-.loader-orbit i:nth-child(2) {
-  inset: 13%;
-  border-style: dashed;
-  animation-direction: reverse;
-  animation-duration: 12s;
-}
-
-.loader-orbit i:nth-child(3) {
-  inset: 30%;
-  border-color: rgba(255, 91, 52, 0.22);
-  animation-duration: 5s;
-}
-
-.loader-core {
-  position: absolute;
-  inset: 50% auto auto 50%;
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 50%;
-  background: var(--color-signal);
-  box-shadow:
-    0 0 1.5rem var(--color-signal),
-    0 0 5rem rgba(255, 91, 52, 0.34);
-  transform: translate(-50%, -50%);
-  opacity: 0.72;
-  z-index: 2;
-}
-
-.intro-loader.is-exiting {
+.intro-loader.is-leaving {
+  opacity: 0;
   pointer-events: none;
 }
 
-.intro-loader.is-exiting .loader-curtain {
-  animation: loader-curtain-out 1.08s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+.intro-loader.is-leaving span {
+  animation: none;
+  opacity: 0;
+  filter: blur(10px);
+  transform: scale(1.04);
 }
 
-.intro-loader.is-exiting .loader-aperture {
-  animation: loader-aperture-open 1.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+@keyframes intro-name-in {
+  from { opacity: 0; filter: blur(10px); transform: translateY(0.5rem); }
+  to { opacity: 1; filter: none; transform: none; }
 }
 
-.intro-loader.is-exiting .loader-shockwaves i {
-  animation: loader-shockwave 1.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.intro-loader.is-exiting .loader-shockwaves i:nth-child(2) {
-  animation-delay: 90ms;
-}
-
-.intro-loader.is-exiting .loader-shockwaves i:nth-child(3) {
-  animation-delay: 180ms;
-}
-
-.intro-loader.is-exiting::after {
-  animation: loader-interface-out 460ms ease forwards;
-}
-
-.intro-loader.is-exiting .loader-count {
-  animation: loader-count-dissolve 760ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.intro-loader.is-exiting .loader-orbit {
-  animation: loader-orbit-release 1.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.intro-loader.is-exiting .loader-core {
-  animation: loader-core-release 1.12s ease-out forwards;
-}
-
-@keyframes loader-orbit {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes loader-curtain-out {
-  0%, 18% { opacity: 1; }
-  100% { opacity: 0; }
-}
-
-@keyframes loader-aperture-open {
-  0% { opacity: 0; transform: translate3d(-50%, -50%, 0) scale(0.04); }
-  8% { opacity: 1; }
-  58% { opacity: 0.78; }
-  100% { opacity: 0; transform: translate3d(-50%, -50%, 0) scale(18); }
-}
-
-@keyframes loader-shockwave {
-  0% { opacity: 0; transform: translate3d(-50%, -50%, 0) scale(0.08); }
-  9% { opacity: 0.95; }
-  42% { opacity: 0.58; }
-  100% { opacity: 0; transform: translate3d(-50%, -50%, 0) scale(15); }
-}
-
-@keyframes loader-interface-out {
-  to { opacity: 0; }
-}
-
-@keyframes loader-count-dissolve {
-  to { transform: translate(-50%, -52%) scale(1.28); opacity: 0; }
-}
-
-@keyframes loader-orbit-release {
-  to { transform: translate(-50%, -50%) scale(2.25) rotate(28deg); opacity: 0; }
-}
-
-@keyframes loader-core-release {
-  28% { transform: translate(-50%, -50%) scale(14); opacity: 1; }
-  100% { transform: translate(-50%, -50%) scale(42); opacity: 0; }
-}
-
-/* The hero waits for the loading portal before drawing its type. */
 .hero-title .hero-line {
   display: block;
-  overflow: hidden;
-  padding-bottom: 0.14em;
-  margin-bottom: -0.14em;
-  animation: none;
 }
 
 .hero-title .hero-line-inner {
   display: block;
   white-space: nowrap;
-  transform: translateY(112%) skewY(3deg);
-  transform-origin: left bottom;
-  animation: none;
+  opacity: 0;
 }
 
 .hero-lower {
   opacity: 0;
-  transform: translateY(1.2rem);
-  animation: none;
 }
 
 .intro-ready .hero-title .hero-line-inner {
-  animation: hero-type-in 980ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: hero-rise 1.1s var(--ease-out) 250ms both;
 }
 
 .intro-ready .hero-title .hero-line:nth-child(2) .hero-line-inner {
-  animation-delay: 100ms;
+  animation-delay: 370ms;
 }
 
 .intro-ready .hero-lower {
-  animation: hero-support-in 760ms ease 460ms forwards;
+  animation: hero-rise 1.1s var(--ease-out) 560ms both;
 }
 
 .intro-ready .hero-art {
-  animation: hero-portal-zoom 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: hero-focus 2.2s var(--ease-out) both;
 }
 
-@keyframes hero-type-in {
-  to { transform: translateY(0) skewY(0); }
+@keyframes hero-rise {
+  from { opacity: 0; filter: blur(8px); transform: translateY(1.75rem); }
+  to { opacity: 1; filter: none; transform: none; }
 }
 
-@keyframes hero-support-in {
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes hero-portal-zoom {
-  from {
-    opacity: 0.28;
-    transform: scale(1.18);
-  }
-  to {
-    opacity: 0.78;
-    transform: scale(1.035);
-  }
-}
 
 /* 긴 본문은 읽는 순서대로 한 덩어리씩 올라온다. */
 .motion-enabled [data-reveal="heading"],
@@ -1304,10 +1092,6 @@ html.intro-lock body {
   opacity: 1;
   clip-path: inset(-1rem);
   transform: none;
-}
-
-@media (max-width: 640px) {
-  .loader-count { font-size: 30vw; }
 }
 
 /* --- 인쇄(PDF) 전용 --------------------------------------------------- */
@@ -1422,10 +1206,10 @@ body:has(.doc) {
   .pay-ring {
     animation-duration: 2.4s;
   }
-  .loader-orbit i,
-  .loader-shockwaves i,
-  .loader-curtain {
+  .intro-loader,
+  .intro-loader span {
     animation: none;
+    transition: none;
   }
   .trace path {
     animation: none;

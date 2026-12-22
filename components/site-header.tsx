@@ -14,26 +14,20 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
       .map((s) => document.getElementById(s.id))
       .filter((el): el is HTMLElement => el !== null);
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-        if (visible) setActive(visible.target.id);
-      },
-      // 화면 상단 1/3 지점을 지나는 섹션을 현재 위치로 본다
-      { rootMargin: "-88px 0px -66% 0px" },
-    );
-
-    targets.forEach((el) => observer.observe(el));
-    const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.72);
+    const onScroll = () => {
+      setScrolled(window.scrollY > window.innerHeight * 0.72);
+      // 화면 상단 1/3 지점을 마지막으로 지난 섹션을 현재 위치로 본다.
+      const atEnd =
+        window.scrollY > 0 &&
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const passed = targets.filter(
+        (el) => el.getBoundingClientRect().top <= window.innerHeight * 0.34,
+      );
+      setActive((atEnd ? targets : passed).at(-1)?.id ?? "");
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", onScroll);
-    };
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   const primarySections = sections.filter((section) =>
