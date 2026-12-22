@@ -10,10 +10,11 @@ export function FeaturedWork({ projects }: { projects: Project[] }) {
       aria-labelledby="featured-title"
     >
       <div className="featured-heading" data-reveal="heading">
-        <h2 id="featured-title">현장에서 시작한 네 가지 일.</h2>
+        <h2 id="featured-title">만월회에서 맡은 프로젝트</h2>
         <p>
-          자사몰 전환과 매장 앱, 매일 실행되는 두 가지 AI 시스템입니다. 어떤
-          문제가 있었고 무엇을 판단했는지, 결과를 어떻게 확인했는지 적었습니다.
+          자사몰 전환과 매장 운영 앱 개발을 맡고 있습니다. 매장이 언제 다시
+          주문할지 예측하는 시스템과 새로 유행하는 디저트를 찾는 시스템도 만들어
+          운영하고 있습니다.
         </p>
       </div>
 

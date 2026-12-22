@@ -63,7 +63,7 @@ export default function Home() {
                     프로젝트 보기
                   </a>
                   <a href="#about" className="hero-action-secondary">
-                    제 이야기 보기
+                    소개 보기
                   </a>
                 </div>
               </div>
@@ -75,18 +75,6 @@ export default function Home() {
         <FeaturedWork projects={mainProjects} />
 
         <div className="site-content">
-          <Section id="other-projects" ko="그 외 프로젝트">
-            {otherProjects.map((project) => (
-              <details key={project.code} className="other-project">
-                <summary>
-                  <span>{project.title}</span>
-                  <small>{project.org}</small>
-                </summary>
-                <ProjectBlock project={project} />
-              </details>
-            ))}
-          </Section>
-
           <Section {...section.experience}>
             {experience.map((job) => (
               <div key={job.org} className="entry" data-reveal="body">
@@ -110,12 +98,34 @@ export default function Home() {
             ))}
           </Section>
 
+          <Section {...section.about}>
+            <div className="max-w-[62ch] space-y-6">
+              {about.map((para) => (
+                <p key={para} className="prose-ko text-[1.1875rem]" data-reveal="body">
+                  {para}
+                </p>
+              ))}
+            </div>
+          </Section>
+
           <Section {...section.skills}>
             {skills.map((group) => (
               <div key={group.group} className="entry" data-reveal="body">
                 <div className="entry-key">{group.group}</div>
                 <p className="prose-ko text-[1.0625rem]">{group.items.join(", ")}</p>
               </div>
+            ))}
+          </Section>
+
+          <Section id="other-projects" ko="그 외 프로젝트">
+            {otherProjects.map((project) => (
+              <details key={project.code} className="other-project">
+                <summary>
+                  <span>{project.title}</span>
+                  <small>{project.org}</small>
+                </summary>
+                <ProjectBlock project={project} />
+              </details>
             ))}
           </Section>
 
@@ -141,6 +151,18 @@ export default function Home() {
                       <MediaGallery items={award.media} />
                     </div>
                   )}
+                </div>
+              </div>
+            ))}
+          </Section>
+
+          <Section {...section.education}>
+            {education.map((item) => (
+              <div key={item.school} className="entry" data-reveal="body">
+                <div className="entry-key">{item.period}</div>
+                <div>
+                  <h3 className="entry-title">{item.school}</h3>
+                  <p className="entry-sub">{item.detail}</p>
                 </div>
               </div>
             ))}
@@ -172,32 +194,10 @@ export default function Home() {
             </div>
           </Section>
 
-          <Section {...section.education}>
-            {education.map((item) => (
-              <div key={item.school} className="entry" data-reveal="body">
-                <div className="entry-key">{item.period}</div>
-                <div>
-                  <h3 className="entry-title">{item.school}</h3>
-                  <p className="entry-sub">{item.detail}</p>
-                </div>
-              </div>
-            ))}
-          </Section>
-
-          <Section {...section.about}>
-            <div className="max-w-[62ch] space-y-6">
-              {about.map((para) => (
-                <p key={para} className="prose-ko text-[1.1875rem]" data-reveal="body">
-                  {para}
-                </p>
-              ))}
-            </div>
-          </Section>
-
           <Section {...section.contact}>
             <p className="display text-[clamp(2rem,4.4vw,3.25rem)]" data-reveal="title">
-              <span className="block">함께 만들 시스템이 있다면</span>
-              <span className="block">언제든 연락 주세요.</span>
+              <span className="block">궁금한 점이 있으시면</span>
+              <span className="block">편하게 연락해 주세요.</span>
             </p>
             <ul className="mt-10 border-b border-line">
               {links.map((link) => (

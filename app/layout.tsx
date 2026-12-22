@@ -19,7 +19,7 @@ const paperlogy = localFont({
 });
 
 const description =
-  "현장의 문제를 듣고 매일 쓰는 시스템으로 만들어 운영하는 엔지니어 안현준의 포트폴리오입니다.";
+  "카페와 베이커리가 쓰는 매장 운영 앱과 식자재 주문 시스템을 만드는 개발자 안현준의 포트폴리오입니다.";
 
 export const metadata: Metadata = {
   title: "안현준 | Forward Deployed Engineer",
