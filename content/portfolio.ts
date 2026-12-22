@@ -330,40 +330,36 @@ export const projects: Project[] = [
   {
     code: "PRJ-03",
     org: "42 Wolfsburg · Applied Deep Learning · 2026.03 — 2026.06",
-    title: "아우토반 트럭 주차공간 예측",
+    title: "아우토반 트럭 주차 예측 — 도착했을 때 자리가 있을까",
     titleEn: "Autobahn Truck Parking Availability Prediction",
     overview:
-      "트럭 운전자가 도착할 시점의 주차 가능 여부를 예측해, 운행·휴식 시간 규정 안에서 안전하게 정차할 지점을 고를 수 있도록 돕는 서비스입니다.",
+      "트럭 운전자가 휴게소에 도착할 때 자리가 있을지 미리 알려 주는 서비스입니다. 독일 42 볼프스부르크에서 공부하며 데이터 수집과 예측 모델, 서버, 앱까지 이어서 만들었습니다.",
     spec: [
       {
         label: "Problem",
         body: [
-          "독일 아우토반에서는 밤마다 트럭을 세울 자리가 부족합니다. 지금 자리가 비어 있다고 해도 몇 시간 뒤 도착했을 때 주차할 수 있을지는 알 수 없습니다.",
+          "독일 아우토반에서는 밤마다 트럭을 세울 자리가 부족합니다. 지금 자리가 비어 있다고 해도 몇 시간 뒤 도착했을 때 주차할 수 있을지는 알 수 없습니다. 운전자는 정해진 시간마다 쉬어야 해서, 자리를 찾아 계속 달릴 수도 없습니다.",
         ],
       },
       {
         label: "My Role",
         body: [
-          "약 16만 건 규모의 독일 Toll Collect SID 통행 데이터 수집 및 전처리",
-          "휴게소별 시공간 수요 패턴 분석",
-          "시간·위치·경로 맥락·수요를 다루는 피처 파이프라인 구축",
-          "LightGBM 베이스라인 학습 및 딥러닝 모델과 성능 비교",
-          "TimescaleDB(시계열 저장), Feast(피처 서빙), Redis(예측 캐시) 연동",
-          "Kubernetes 기반 추론 스택 배포",
-          "Grafana 대시보드로 데이터 수집, 예측 오차(MAE), 작업 상태 모니터링",
-          "Flutter로 iOS / Android 공용 내비게이션 클라이언트 구현",
+          "트럭 통행 기록 약 16만 건을 모아 정리하고, 휴게소마다 언제 붐비는지 분석했습니다.",
+          "시간, 위치, 경로를 바탕으로 도착할 때의 주차 가능성을 예측하는 모델을 만들었습니다. 예측 결과를 저장하고 전달하는 서버는 Kubernetes에 배포했습니다.",
+          "운전자가 쓰는 iPhone·Android 앱도 Flutter로 만들었습니다.",
         ],
       },
       {
         label: "Challenge",
         body: [
-          "시간대와 요일에 따라 데이터 분포가 크게 달라지는 문제를 확인했습니다. 단일 모델에 의존하는 대신, 계절성 기준값(seasonal baseline)과 머신러닝 모델을 나란히 비교하는 구조를 설계해 어떤 조건에서 모델이 기준값보다 실제로 나은지 검증했습니다.",
+          "붐비는 정도가 요일과 시간대에 따라 크게 달랐습니다. 복잡한 모델이 늘 더 낫다고 보지 않고, 평소 같은 요일, 같은 시간의 상황을 그대로 따르는 단순한 방식과 나란히 비교했습니다. 어떤 조건에서 모델이 실제로 더 나은지 확인하기 위해서였습니다.",
         ],
       },
       {
         label: "Result",
         body: [
-          "경로를 반영한(route-aware) 예측 모델과 추론 스택을 Kubernetes 위에서 동작시켰고, 사용자의 경로와 예상 도착 시간을 기준으로 주차 가능성을 안내하는 프로토타입을 구현했습니다.",
+          "가는 길과 도착 시각에 맞춰 주차 가능성이 높은 휴게소를 알려 주는 앱을 만들었습니다.",
+          "데이터 수집, 예측 오차, 작업 상태는 대시보드에서 한눈에 볼 수 있게 했습니다. 실제 운전자에게 배포한 서비스는 아니고 프로토타입입니다.",
         ],
       },
     ],
@@ -380,20 +376,20 @@ export const projects: Project[] = [
       "Grafana",
       "Flutter",
     ],
-    stage: [0, 0, 0, 1],
+    stage: [0, 1, 1, 0],
     media: [
-      {
-        type: "image",
-        src: "/media/autobahn-grafana.webp",
-        alt: "ML Forecast Pipeline 이라는 이름의 Grafana 대시보드. 챔피언 모델 번호, SID 인제스션 속도, 예측 MAE, 잡 상태 패널이 보인다.",
-        caption: "Grafana 대시보드 — 통행 데이터 수집, Feast 반영 지연, 예측 시점별 MAE",
-        portrait: true,
-      },
       {
         type: "image",
         src: "/media/autobahn-flutter-nav.webp",
         alt: "Flutter로 만든 TruckStop Finder 앱이 iOS 시뮬레이터 두 대에서 각각 경로 추천 화면과 로그인 화면을 보여주는 모습",
         caption: "Flutter 클라이언트 — 경로별 휴게소 추천 및 도착 시각 안내 (iOS / Android 공용)",
+        portrait: true,
+      },
+      {
+        type: "image",
+        src: "/media/autobahn-grafana.webp",
+        alt: "ML Forecast Pipeline 이라는 이름의 Grafana 대시보드. 챔피언 모델 번호, SID 인제스션 속도, 예측 MAE, 잡 상태 패널이 보인다.",
+        caption: "Grafana 대시보드 — 통행 데이터 수집, Feast 반영 지연, 예측 시점별 MAE",
         portrait: true,
       },
     ],
@@ -402,34 +398,35 @@ export const projects: Project[] = [
   {
     code: "PRJ-04",
     org: "만월회 · 모바일 앱 · 2026.09 — 출시·운영 중",
-    title: "디저트맵 — 유행 디저트 판매처 지도 앱",
+    title: "디저트맵 — 그 디저트, 어디서 팔지?",
     titleEn: "Dessert Map — Finding Where Trending Desserts Are Sold",
-    overview: "피자설기나 버터떡처럼 유행하는 디저트를 주변 어느 매장에서 파는지 알려 주는 지도 앱입니다. 블로그와 카페 글을 지역 검색 결과와 대조해 판매처를 찾고, 사용자 제보와 관리자 확인을 거쳐 정보를 갱신합니다. App Store와 Google Play에 출시했고 과일모찌, 버터떡, 두쫀쿠 등으로 디저트를 넓혀 가고 있습니다.",
+    overview:
+      "요즘 유행하는 디저트를 내 주변 어느 매장에서 파는지 알려 주는 지도 앱입니다. 매장마다 가격과 판매 시간을 보여 주고 길찾기로 연결합니다.",
     spec: [
       {
         label: "Problem",
         body: [
-          "유행 디저트는 파는 곳이 매일 늘지만 정보가 블로그·인스타에 흩어져 있고, 매장마다 판매 시간·가격·판매 여부가 다릅니다. 텍스트에서 매장명을 추측하는 첫 수집기는 '부평떡집'·'대한민국' 같은 오탐을 만들었습니다.",
+          "유행하는 디저트는 파는 곳이 매일 바뀌는데, 정보는 블로그와 SNS에 흩어져 있습니다. 처음 만든 수집기는 글에서 매장 이름을 추측하다가 ‘대한민국’ 같은 단어를 매장으로 잘못 등록하기도 했습니다.",
+        ],
+      },
+      {
+        label: "Decision",
+        body: [
+          "이름을 추측하는 방식을 버리고, 지역 검색에 실제로 나오는 매장만 등록하도록 다시 만들었습니다. 같은 매장을 말하는 글이 여러 개일 때만 판매처로 확정하고, 나머지는 사람이 확인합니다.",
+          "‘이제 안 팔아요’라는 제보는 서로 다른 사용자가 여러 번 알려 줬을 때만 표시합니다. 장난 제보로 멀쩡한 매장이 사라지지 않게 하기 위해서입니다.",
         ],
       },
       {
         label: "My Role",
         body: [
-          "기획부터 수집기·서버·앱·관리자 화면·스토어 출시까지 1인 개발",
-          "수집기 재설계: 매장은 지역검색 API가 돌려준 실제 매장으로만 등록하고, 이름+지역이 일치하는 글 2건 이상이면 확정·1건이면 유력·나머지는 검수 대기로 분리",
-          "전국 17개 시·도 단위 수집, 매일 자동 갱신과 30일 미노출 매장 정리",
-          "Flutter 지도 앱: 내 주변 가까운 순, 가격·판매 시간, 네이버 지도 길찾기, 즐겨찾기, 디저트 종류 선택·검색",
-          "'더 이상 안 팔아요' 제보는 서로 다른 사용자 3건 이상일 때만 배지 → 관리자 확인 후 반영 (장난 제보 방지)",
-          "관리자 웹: 판매처 후보 검수(최근 180일 근거 필수), 수집 내역, 이용 분석",
-          "FastAPI·PostgreSQL 프로토타입에서 Firebase Functions·Firestore·Authentication으로 이전",
+          "기획부터 데이터 수집, 서버, 앱, 관리자 화면, 스토어 출시까지 혼자 했습니다.",
         ],
       },
       {
         label: "Result",
         body: [
-          "iOS·Android 정식 출시 후 버전별 업데이트 운영 (Flutter 테스트 130여 개)",
-          "피자설기에서 과일모찌 약 140곳·버터떡 약 110곳·두쫀쿠 약 250곳 등으로 디저트 카테고리 확장",
-          "Trend Radar(PRJ-01)가 찾은 유행 디저트를 지도로 바로 확장하는 흐름으로 연결",
+          "App Store와 Google Play에 출시해 운영하고 있습니다.",
+          "피자설기로 시작해 과일모찌 약 140곳, 버터떡 약 110곳, 두쫀쿠 약 250곳으로 넓혔습니다. 트렌드 레이더가 찾은 디저트를 지도에서 바로 찾아볼 수 있게 이어 가고 있습니다.",
         ],
       },
     ],
@@ -444,6 +441,7 @@ export const projects: Project[] = [
       "PostgreSQL",
       "Naver / Kakao API",
     ],
+    stage: [0, 3, 2, 1],
     media: [
       {
         type: "image",
@@ -545,44 +543,55 @@ export const projects: Project[] = [
         caption: "홈 — Figma 새 디자인으로 교체한 날짜 탭·매뉴얼 카드",
         portrait: true,
       },
+      {
+        type: "image",
+        src: "/media/omcheck-recipe.webp",
+        alt: "만월체크 레시피 화면. 자주 보는 레시피 사진과 내 레시피 목록이 보인다.",
+        caption: "레시피 — 매장에서 쓰는 메뉴를 사진과 함께 관리",
+        portrait: true,
+      },
+      {
+        type: "image",
+        src: "/media/omcheck-community.webp",
+        alt: "만월체크 커뮤니티 화면. 질문, 정보, 레시피, 중고거래 메뉴와 인기 글이 보인다.",
+        caption: "커뮤니티 — 카페 사장님끼리 질문과 정보를 나누는 곳",
+        portrait: true,
+      },
     ],
     repo: null,
   },
   {
     code: "PRJ-06",
     org: "42 Wolfsburg · SEA:ME Capstone · 2026.02 — 2026.05",
-    title: "통합 디지털 콕핏",
+    title: "디지털 콕핏 — 작은 보드 하나로 움직이는 자동차 화면",
     titleEn: "Integrated Digital Cockpit",
     overview:
-      "Raspberry Pi 4 한 대 위에서 Xen 하이퍼바이저로 도메인을 분리해, 디지털 클러스터·헤드 유닛·주차 보조 기능을 하나의 차량용 콕핏으로 통합한 프로젝트입니다.",
+      "손바닥만 한 컴퓨터(Raspberry Pi 4) 한 대로 자동차의 계기판, 중앙 화면, 주차 보조를 함께 돌린 프로젝트입니다. 화면 속 코드가 아니라 센서와 바퀴가 달린 실제 기기에서 동작하는 소프트웨어를 만들었습니다.",
     spec: [
       {
         label: "Problem",
         body: [
-          "실제 차량 소프트웨어는 하나의 애플리케이션이 아니라, 서로 다른 신뢰 수준과 실시간 요구를 가진 여러 시스템이 한 하드웨어 위에서 동작하는 구조입니다. 이 혼합 중요도(mixed-criticality) 구조를 축소된 환경에서 직접 구성해 보는 것이 목표였습니다.",
+          "자동차 안에서는 계기판, 음악 화면, 주차 보조가 함께 돌아갑니다. 음악 화면이 멈추더라도 계기판까지 멈추면 안 됩니다. 이렇게 중요도가 다른 기능을 컴퓨터 한 대에서 안전하게 나눠 돌리는 구조를 직접 만들어 보고 싶었습니다.",
         ],
       },
       {
         label: "My Role",
         body: [
-          "Xen 하이퍼바이저 기반 Dom0 / DomU 분리 환경 구성",
-          "Yocto / BitBake 로 커스텀 Embedded Linux 이미지 빌드",
-          "Qt/QML 기반 디지털 클러스터 및 헤드 유닛 HMI 개발",
-          "CAN Bus를 통한 차량 데이터 송수신 구현",
-          "초음파 센서 기반 Parking Distance Control 구현",
-          "도메인 간 데이터 흐름 및 통신 구조 분석",
+          "Xen 하이퍼바이저로 보드 하나를 여러 대의 컴퓨터처럼 나누고, 거기에 맞는 Linux를 Yocto로 직접 빌드했습니다.",
+          "Qt/QML로 계기판과 중앙 화면을 만들고, 자동차에서 쓰는 통신 방식인 CAN으로 속도와 센서 값을 주고받게 했습니다.",
+          "초음파 센서로 장애물까지의 거리를 재서 후진할 때 화면에 보여 주는 주차 보조 기능을 구현했습니다.",
         ],
       },
       {
         label: "Challenge",
         body: [
-          "가상화된 도메인 사이에서 CAN 데이터와 센서 값을 지연 없이 전달하는 것이 가장 어려웠습니다. 계층별로 로그를 남겨 병목이 드라이버·IPC·렌더링 중 어디서 발생하는지 분리해 확인하고, 전달 경로를 단순화하는 방향으로 접근했습니다.",
+          "나뉜 시스템 사이에서 센서 값을 늦지 않게 전달하는 일이 가장 어려웠습니다. 단계마다 기록을 남겨 어디에서 늦어지는지 하나씩 확인하고, 값이 지나가는 길을 단순하게 줄였습니다.",
         ],
       },
       {
         label: "Result",
         body: [
-          "센서 입력 → CAN 전송 → 클러스터 화면 표시까지 이어지는 경로를 하나의 보드 위에서 동작시켰고, 전체 스택을 RC카 플랫폼에 이식해 실제 하드웨어에서 동작을 검증했습니다.",
+          "센서가 잰 값이 통신을 거쳐 화면에 나타나는 전체 과정을 보드 하나에서 동작시켰습니다. 이를 RC카에 옮겨 실제 장애물 앞에서도 확인했습니다.",
         ],
       },
     ],
@@ -595,6 +604,7 @@ export const projects: Project[] = [
       "CAN Bus",
       "Raspberry Pi 4",
     ],
+    stage: [0, 1, 2, 2],
     media: [
       {
         type: "image",
@@ -697,8 +707,8 @@ const byCode = (codes: string[]) =>
   codes.map((code) => projects.find((project) => project.code === code)!);
 /** 사이트와 PDF에서 크게 보여줄 프로젝트(순서대로). */
 export const mainProjects = byCode(["PRJ-09", "PRJ-05", "PRJ-02", "PRJ-01"]);
-/** 간단히 보여줄 프로젝트. 07·08은 42 과제와 겹쳐 내용만 남겨 두고 숨긴다. */
-export const otherProjects = byCode(["PRJ-04", "PRJ-03", "PRJ-06"]);
+/** 이어서 보여줄 다른 분야의 프로젝트. 07·08은 42 과제와 겹쳐 내용만 남겨 두고 숨긴다. */
+export const otherProjects = byCode(["PRJ-03", "PRJ-06", "PRJ-04"]);
 
 /** 네 프로젝트가 어떻게 이어지는지 보여주는 한 줄 설명. */
 export const flow = [
@@ -993,7 +1003,7 @@ export const cv = {
   experience: [
     {
       title: "Manwol · Forward Deployed Engineer",
-      sub: "Beverage brand and B2B platform for independent cafés · Suwon, South Korea",
+      sub: "Beverage brand and B2B platform for independent cafés · Yongin, South Korea",
       period: "Sep 2026 – Present",
       bullets: [
         "Took over an in-house commerce platform in Nov 2026 and lead policy reconciliation, data migration, and cutover rehearsals ahead of launch, sharing infrastructure and internal integrations with a colleague",
@@ -1138,7 +1148,7 @@ export const cvKo: Cv = {
   experience: [
     {
       title: "만월회 · Forward Deployed Engineer",
-      sub: "음료 브랜드 · 개인 카페를 위한 B2B 플랫폼 · 경기 수원",
+      sub: "음료 브랜드 · 개인 카페를 위한 B2B 플랫폼 · 경기 용인시 기흥구",
       period: "2026.09 – 현재",
       bullets: [
         "자사몰 전환 프로젝트를 2026년 11월에 인계받아 운영 정책 비교, 데이터 이관, 전환 리허설 담당(서버 환경과 사내 연동은 동료와 분담)",

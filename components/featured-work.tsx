@@ -2,7 +2,13 @@ import Image from "next/image";
 import { CaseStudy } from "@/components/case-study";
 import { flow, type Project } from "@/content/portfolio";
 
-export function FeaturedWork({ projects }: { projects: Project[] }) {
+export function FeaturedWork({
+  projects,
+  others,
+}: {
+  projects: Project[];
+  others: Project[];
+}) {
   return (
     <section
       id="projects"
@@ -27,36 +33,54 @@ export function FeaturedWork({ projects }: { projects: Project[] }) {
         </ol>
       </div>
 
-      {projects.map((project) => {
-        const image = project.media[0];
-        const outcome = project.spec.find((row) => row.label === "Result")
-          ?.body[0];
+      <ProjectList projects={projects} />
 
-        return (
-          <article key={project.code} id={`project-${project.code.toLowerCase()}`}>
-            <div className="work-pin" data-pin>
-              <div className="work-stage">
-                <div className="work-media">
-                  {image && image.type === "image" && (
-                    <Image
-                      src={image.src}
-                      alt={image.alt}
-                      fill
-                      sizes="100vw"
-                      className="work-image"
-                    />
-                  )}
-                </div>
-                <div className="work-copy">
-                  <h3>{project.title}</h3>
-                  {outcome && <p>{outcome}</p>}
+      <div id="other-projects" className="featured-heading" data-reveal="heading">
+        <h2>자동차와 지도까지</h2>
+        <p>
+          독일에서 공부하며 만든 트럭 주차 예측과 자동차 화면, 혼자 기획해
+          출시한 지도 앱입니다.
+        </p>
+      </div>
+
+      <ProjectList projects={others} />
+    </section>
+  );
+}
+
+function ProjectList({ projects }: { projects: Project[] }) {
+  return (
+    <>
+        {projects.map((project) => {
+          const image = project.media[0];
+          const outcome = project.spec.find((row) => row.label === "Result")
+            ?.body[0];
+
+          return (
+            <article key={project.code} id={`project-${project.code.toLowerCase()}`}>
+              <div className="work-pin" data-pin>
+                <div className="work-stage">
+                  <div className="work-media">
+                    {image && image.type === "image" && (
+                      <Image
+                        src={image.src}
+                        alt={image.alt}
+                        fill
+                        sizes="100vw"
+                        className="work-image"
+                      />
+                    )}
+                  </div>
+                  <div className="work-copy">
+                    <h3>{project.title}</h3>
+                    {outcome && <p>{outcome}</p>}
+                  </div>
                 </div>
               </div>
-            </div>
-            <CaseStudy project={project} />
-          </article>
-        );
-      })}
-    </section>
+              <CaseStudy project={project} />
+            </article>
+          );
+        })}
+    </>
   );
 }

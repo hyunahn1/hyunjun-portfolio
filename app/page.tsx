@@ -3,7 +3,6 @@ import { FeaturedWork } from "@/components/featured-work";
 import { HeroScene } from "@/components/hero-scene";
 import { IntroLoader } from "@/components/intro-loader";
 import { MediaGallery } from "@/components/media-gallery";
-import { ProjectBlock } from "@/components/project-block";
 import { ScrollMotion } from "@/components/scroll-motion";
 import { ScrollStatement } from "@/components/scroll-statement";
 import { Section } from "@/components/section";
@@ -72,7 +71,7 @@ export default function Home() {
         </div>
 
         <ScrollStatement text={profile.statement} />
-        <FeaturedWork projects={mainProjects} />
+        <FeaturedWork projects={mainProjects} others={otherProjects} />
 
         <div className="site-content">
           <Section {...section.experience}>
@@ -114,18 +113,6 @@ export default function Home() {
                 <div className="entry-key">{group.group}</div>
                 <p className="prose-ko text-[1.0625rem]">{group.items.join(", ")}</p>
               </div>
-            ))}
-          </Section>
-
-          <Section id="other-projects" ko="그 외 프로젝트">
-            {otherProjects.map((project) => (
-              <details key={project.code} className="other-project">
-                <summary>
-                  <span>{project.title}</span>
-                  <small>{project.org}</small>
-                </summary>
-                <ProjectBlock project={project} />
-              </details>
             ))}
           </Section>
 

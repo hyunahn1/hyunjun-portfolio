@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { MediaGallery } from "@/components/media-gallery";
 import { PayDemo } from "@/components/pay-demo";
 import { SPEC_LABEL } from "@/components/project-block";
 import { withoutCode, type Project } from "@/content/portfolio";
@@ -9,6 +10,10 @@ export function CaseStudy({ project }: { project: Project }) {
     (_, i) => project.stage?.[i] ?? Math.min(i, project.media.length - 1),
   );
   const panels = [...new Set(shots)];
+  // 글 옆에 나오지 않은 사진과 영상은 끝에 모아 보여준다.
+  const rest = project.media.filter(
+    (item, i) => !shots.includes(i) && !item.coverOnly,
+  );
 
   return (
     <div className="case" data-case>
@@ -83,6 +88,12 @@ export function CaseStudy({ project }: { project: Project }) {
           )}
         </div>
       </div>
+
+      {rest.length > 0 && (
+        <div className="project-gallery">
+          <MediaGallery items={rest} />
+        </div>
+      )}
     </div>
   );
 }
