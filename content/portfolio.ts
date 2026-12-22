@@ -14,9 +14,9 @@ export const profile = {
   nameEn: "Hyunjun Ahn",
   role: "Forward Deployed Engineer",
   headline: ["From the Field", "to Production."],
-  heroIntro: "안녕하세요, 안현준입니다. 카페와 베이커리에 식자재를 판매하는 만월회에서, 사장님들이 재료를 찾고 주문하는 일을 더 쉽게 만들고 있습니다. 담당자들과 문제를 찾고, 해결할 시스템을 만들어 운영까지 맡습니다.",
-  statement: "매장을 여러 곳 운영하는 사장님도 계셨습니다. 그래서 휴대폰 번호 하나에 계정 하나만 두려던 계획을 바꿨습니다.",
-  intro: "만월회는 카페와 베이커리에 식자재를 판매하는 회사입니다. 저는 이곳에서 사장님들이 쓰는 주문 앱과, 회사가 직접 운영할 쇼핑몰을 만들고 있습니다. 어떤 디저트가 유행할지 찾는 시스템과 매장이 언제 다시 주문할지 예측하는 시스템도 개발해 매일 운영합니다. 운영팀, 고객 응대 담당자, 회계 담당자와 상의해 무엇을 만들지 정하고, 배포한 뒤 생기는 문제까지 맡습니다.",
+  heroIntro: "안녕하세요, 안현준입니다. 개인 카페의 제품과 운영을 돕는 만월회에서, 사장님들이 새로운 메뉴를 찾고 재료를 주문하고 매장을 관리하는 일을 더 쉽게 만들고 있습니다. 담당자들과 문제를 찾고, 해결할 시스템을 만들어 운영까지 맡습니다.",
+  statement: "맡은 프로젝트는 끝까지 책임집니다.",
+  intro: "만월회는 음료를 직접 개발하고 생산하는 회사입니다. 소비자 브랜드 ‘카페 만월회’와 개인 카페를 위한 플랫폼 ‘만월상회’를 운영하며, 카페에 필요한 제품과 레시피, 교육, 트렌드 정보, 매장 관리 앱을 제공합니다. 프랜차이즈 본사가 없는 개인 카페도 혼자 고민하지 않도록 돕는 것이 이 회사가 하는 일입니다. 저는 이곳에서 사장님들이 쓰는 주문 앱과, 회사가 직접 운영할 쇼핑몰을 만들고 있습니다. 어떤 디저트가 유행할지 찾는 시스템과 매장이 언제 다시 주문할지 예측하는 시스템도 개발해 매일 운영합니다. 운영팀, 고객 응대 담당자, 회계 담당자와 상의해 무엇을 만들지 정하고, 배포한 뒤 생기는 문제까지 맡습니다.",
   availability: [
     { label: "Location", value: "경기 수원" },
     { label: "Language", value: "한국어 / 영어 협업 가능" },
@@ -989,11 +989,11 @@ export const cv = {
   ],
   photo: "/media/profile.jpg",
   summary:
-    "Engineer who works with the people running the business, turns their problems into production systems, and stays on to operate them. At a B2B food-service company I took over a commerce platform migration and lead its policy reconciliation, data migration, and cutover rehearsals, own payments and incident response for a store-operations app, and built two AI systems that run every day. I use AI coding tools heavily for implementation and take responsibility for requirements, design decisions, verification, and release.",
+    "Engineer who works with the people running the business, turns their problems into production systems, and stays on to operate them. At a beverage brand and B2B platform for independent cafés, I took over a commerce platform migration and lead its policy reconciliation, data migration, and cutover rehearsals, own payments and incident response for a store-operations app, and built two AI systems that run every day. I use AI coding tools heavily for implementation and take responsibility for requirements, design decisions, verification, and release.",
   experience: [
     {
       title: "Manwol · Forward Deployed Engineer",
-      sub: "B2B food-service e-commerce for cafés and bakeries · Suwon, South Korea",
+      sub: "Beverage brand and B2B platform for independent cafés · Suwon, South Korea",
       period: "Sep 2026 – Present",
       bullets: [
         "Took over an in-house commerce platform in Nov 2026 and lead policy reconciliation, data migration, and cutover rehearsals ahead of launch, sharing infrastructure and internal integrations with a colleague",
@@ -1134,11 +1134,11 @@ export const cvKo: Cv = {
   links: cv.links,
   photo: cv.photo,
   summary:
-    "카페와 베이커리에 식자재를 공급하는 만월회에서 온라인 쇼핑몰과 매장 운영 앱을 개발합니다. 운영팀, 고객 응대 담당자, 회계 담당자와 요구사항을 정리하고 구현, 검증, 배포, 장애 대응까지 맡고 있습니다. 2026년 11월부터는 자사몰 전환 프로젝트를 인계받아 데이터 이관과 전환 리허설을 진행하고 있습니다. 매일 실행되는 재구매 예측 시스템과 트렌드 탐지 시스템도 직접 개발했습니다. 코드 작성에는 AI 코딩 도구를 적극적으로 활용합니다.",
+    "음료를 직접 개발·생산하고 개인 카페를 위한 플랫폼을 운영하는 만월회에서 온라인 쇼핑몰과 매장 운영 앱을 개발합니다. 운영팀, 고객 응대 담당자, 회계 담당자와 요구사항을 정리하고 구현, 검증, 배포, 장애 대응까지 맡고 있습니다. 2026년 11월부터는 자사몰 전환 프로젝트를 인계받아 데이터 이관과 전환 리허설을 진행하고 있습니다. 매일 실행되는 재구매 예측 시스템과 트렌드 탐지 시스템도 직접 개발했습니다. 코드 작성에는 AI 코딩 도구를 적극적으로 활용합니다.",
   experience: [
     {
       title: "만월회 · Forward Deployed Engineer",
-      sub: "카페·베이커리 대상 B2B 식자재 이커머스 · 경기 수원",
+      sub: "음료 브랜드 · 개인 카페를 위한 B2B 플랫폼 · 경기 수원",
       period: "2026.09 – 현재",
       bullets: [
         "자사몰 전환 프로젝트를 2026년 11월에 인계받아 운영 정책 비교, 데이터 이관, 전환 리허설 담당(서버 환경과 사내 연동은 동료와 분담)",
