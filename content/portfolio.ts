@@ -809,7 +809,7 @@ export type Experience = {
 export const experience: Experience[] = [
   {
     org: "만월회 (만월상회)",
-    program: "AI 엔지니어 · 사내 개발",
+    program: "AI 엔지니어 (FDE 역할) · 사내 개발",
     period: "2026.09 — 현재",
     location: "대한민국",
     bullets: [
@@ -977,7 +977,7 @@ export const cv = {
     "Engineer who works with the people running the business, turns their problems into production systems, and stays on to operate them. At a B2B food-service company I took over a commerce platform migration and lead its policy reconciliation, data migration, and cutover rehearsals, own payments and incident response for a store-operations app, and built two AI systems that run every day. I use AI coding tools heavily for implementation and take responsibility for requirements, design decisions, verification, and release.",
   experience: [
     {
-      title: "Manwol · AI Engineer",
+      title: "Manwol · AI Engineer (Forward Deployed role)",
       sub: "B2B food-service e-commerce for cafés and bakeries · Suwon, South Korea",
       period: "Sep 2026 – Present",
       bullets: [
@@ -1123,7 +1123,7 @@ export const cvKo: Cv = {
     "현업의 문제를 듣고 시스템으로 만들어 운영까지 맡는 엔지니어입니다. B2B 식자재 회사 만월회에서 자사몰 전환을 인계받아 정책 대조와 데이터 이관, 전환 리허설을 이끌고, 매장 운영 앱의 결제와 장애 대응을 맡고 있으며, 매일 실행되는 AI 시스템 두 개를 만들었습니다. 구현에는 AI 코딩 도구를 적극적으로 쓰고 요구 정리, 설계 결정, 검증, 배포를 책임집니다.",
   experience: [
     {
-      title: "만월회 · AI 엔지니어",
+      title: "만월회 · AI 엔지니어 (FDE 역할)",
       sub: "카페·베이커리 대상 B2B 식자재 이커머스 · 경기 수원",
       period: "2026.09 – 현재",
       bullets: [
