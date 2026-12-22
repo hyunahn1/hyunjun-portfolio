@@ -4,6 +4,7 @@ import { withoutCode, type Project } from "@/content/portfolio";
 // content 의 영문 키는 인쇄용 문서와 공유하므로 화면에서만 한글로 보여준다.
 export const SPEC_LABEL: Record<string, string> = {
   Problem: "문제",
+  Goal: "전환하는 이유",
   "My Role": "맡은 일",
   Decision: "결정과 이유",
   Challenge: "어려웠던 점",

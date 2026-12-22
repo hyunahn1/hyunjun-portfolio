@@ -363,6 +363,36 @@ body {
   word-break: keep-all;
 }
 
+.featured-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.featured-flow a {
+  display: grid;
+  gap: 0.5rem;
+  height: 100%;
+  padding-top: 1rem;
+  border-top: 2px solid var(--color-signal);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.featured-flow strong {
+  font-size: 1.375rem;
+  font-weight: 800;
+}
+
+@media (max-width: 900px) {
+  .featured-flow {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
 .work-pin {
   --p: 1;
   position: relative;

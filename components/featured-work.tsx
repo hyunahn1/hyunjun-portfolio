@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { CaseStudy } from "@/components/case-study";
-import type { Project } from "@/content/portfolio";
+import { flow, type Project } from "@/content/portfolio";
 
 export function FeaturedWork({ projects }: { projects: Project[] }) {
   return (
@@ -10,12 +10,21 @@ export function FeaturedWork({ projects }: { projects: Project[] }) {
       aria-labelledby="featured-title"
     >
       <div className="featured-heading" data-reveal="heading">
-        <h2 id="featured-title">만월회에서 맡은 프로젝트</h2>
+        <h2 id="featured-title">재료를 찾고, 주문하기까지</h2>
         <p>
-          자사몰 전환과 매장 운영 앱 개발을 맡고 있습니다. 매장이 언제 다시
-          주문할지 예측하는 시스템과 새로 유행하는 디저트를 찾는 시스템도 만들어
-          운영하고 있습니다.
+          카페 사장님이 재료를 고르고 주문하는 과정을 네 프로젝트로 잇고
+          있습니다. 가장 최근에 맡은 자사몰부터 소개합니다.
         </p>
+        <ol className="featured-flow">
+          {flow.map((step) => (
+            <li key={step.code}>
+              <a href={`#project-${step.code.toLowerCase()}`}>
+                <span>{step.text}</span>
+                <strong>{step.name}</strong>
+              </a>
+            </li>
+          ))}
+        </ol>
       </div>
 
       {projects.map((project) => {

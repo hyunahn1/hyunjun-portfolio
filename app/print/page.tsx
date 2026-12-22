@@ -9,6 +9,7 @@ import {
   curriculumIntro,
   education,
   experience,
+  flow,
   links,
   mainProjects,
   otherProjects,
@@ -103,6 +104,9 @@ export default function PrintPage() {
       </header>
 
       <Section title="대표 프로젝트">
+        <p className="prose-ko mt-3 text-[9.5pt] leading-[1.6]">
+          {flow.map((step) => `${step.text}(${step.name})`).join(", ")}.
+        </p>
         <div className="mt-5 space-y-9">
           {/* 프로젝트 한 건이 한 쪽을 넘기므로 통째로 avoid-break 하지 않는다.
               대신 제목·스펙 행·사진 묶음처럼 작은 단위만 쪼개지지 않게 막는다. */}
@@ -143,7 +147,7 @@ export default function PrintPage() {
 
               {project.media.length > 0 && (
                 <div className="avoid-break mt-3 flex flex-wrap gap-3">
-                  {project.media.map((item) => (
+                  {project.media.filter((item) => !item.coverOnly).map((item) => (
                     <figure key={item.src} className={item.portrait ? "w-[38mm]" : "w-[54mm]"}>
                       <img
                         src={printSrc(
