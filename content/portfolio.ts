@@ -92,7 +92,7 @@ export const projects: Project[] = [
       {
         label: "Decision",
         body: [
-          "새 기능은 뒤로 미루고 기존 쇼핑몰과 똑같이 동작하게 만드는 일부터 했습니다. 쇼핑몰이 바뀌어도 고객은 어제와 같은 조건으로 주문할 수 있어야 한다고 봤습니다. 운영 정책을 9개 영역으로 나눠 비교해 다르게 동작하는 항목 156건을 찾았고, 오픈 전에 꼭 고칠 것부터 처리했습니다.",
+          "새 기능은 뒤로 미루고 기존 쇼핑몰과 똑같이 동작하게 만드는 일부터 했습니다. 쇼핑몰이 바뀌어도 고객은 어제와 같은 조건으로 주문할 수 있어야 한다고 봤습니다. 운영 정책을 9개 영역으로 나눠 비교해 다르게 동작하는 항목 150여 건을 찾았고, 오픈 전에 꼭 고칠 것부터 처리했습니다.",
           "쇼핑과 관련된 기능은 모두 자사몰에 모으고, 앱은 그 기능을 불러다 쓰기로 했습니다. 이미 만든 앱의 주문 기능을 다시 연결해야 하지만, 같은 기능을 두 곳에서 따로 관리하다 결과가 달라지는 일을 막을 수 있습니다.",
           "사업자 인증은 처음에 휴대폰 번호 하나당 계정 하나만 허용하려고 했습니다. 고객 응대 담당자에게 매장을 여러 곳 운영하는 사장님도 있다는 이야기를 듣고, 두 번째 매장도 인증받을 수 있도록 조건을 바꿨습니다.",
         ],
@@ -107,14 +107,14 @@ export const projects: Project[] = [
       {
         label: "Method",
         body: [
-          "코드는 주로 AI 도구로 작성합니다. 대신 작성에 참여하지 않은 다른 AI 모델이 검토하고, 통과하지 못한 코드는 배포할 수 없게 했습니다. 8일 동안 AI가 코드를 751번 검토했고, 한 번 이상 통과하지 못한 변경 사항은 63건이었습니다. 결제나 운영 정책이 걸린 결정은 사람이 합니다.",
+          "코드는 주로 AI 도구로 작성합니다. 대신 작성에 참여하지 않은 다른 AI 모델이 검토하고, 통과하지 못한 코드는 배포할 수 없게 했습니다. 약 일주일 동안 AI가 코드를 750번가량 검토했고, 한 번 이상 통과하지 못한 변경 사항은 약 60건이었습니다. 결제나 운영 정책이 걸린 결정은 사람이 합니다.",
         ],
       },
       {
         label: "Result",
         body: [
           "웹과 앱이 함께 쓸 주문 시스템을 만들고 있습니다. 데이터 이관을 검증하고 전환 리허설을 두 차례 마쳤으며, 지금은 오픈을 준비하고 있습니다.",
-          "문제가 생겼을 때 데이터를 되살리는 시간은 1차 리허설의 5분 29초에서 2차 리허설의 1분 50초로 줄었습니다. 주문, 결제, 환불이 이어지는 과정은 테스트 187개로 확인했습니다.",
+          "문제가 생겼을 때 데이터를 되살리는 시간은 1차 리허설의 약 5분 반에서 2차 리허설의 약 2분으로 줄었습니다. 주문, 결제, 환불이 이어지는 과정은 테스트 180여 개로 확인했습니다.",
           "결제는 아직 테스트 환경에서만 확인했습니다. 실제 고객이 쓰기 시작하면 달라진 점을 숫자로 추가하겠습니다.",
         ],
       },
@@ -139,14 +139,14 @@ export const projects: Project[] = [
       {
         type: "image",
         src: "/media/shop-rules.webp",
-        alt: "운영 기준을 정한 과정 세 가지. 기존 정책 9개 영역을 비교해 다른 점 156건을 찾음, 사업자 인증은 매장을 여러 곳 운영해도 가능하도록 변경, 세금계산서 신청 기한은 회계 기준으로 통일.",
+        alt: "운영 기준을 정한 과정 세 가지. 기존 정책 9개 영역을 비교해 다른 점 150여 건을 찾음, 사업자 인증은 매장을 여러 곳 운영해도 가능하도록 변경, 세금계산서 신청 기한은 회계 기준으로 통일.",
         caption: "담당자와 상의해 정한 운영 기준",
         portrait: true,
       },
       {
         type: "image",
         src: "/media/shop-reconcile.webp",
-        alt: "데이터 대조 결과 표. 적립금 불일치 0명, 이전 규칙으로 남은 주문 0건, 복원 시간 5분 29초에서 1분 50초.",
+        alt: "데이터 대조 결과 표. 적립금 불일치 0명, 이전 규칙으로 남은 주문 0건, 복원 시간 약 5분 반에서 약 2분.",
         caption: "이관 데이터를 다시 대조한 결과",
         portrait: true,
       },
@@ -183,7 +183,7 @@ export const projects: Project[] = [
       {
         label: "Decision",
         body: [
-          "처음에는 유행할 확률을 숫자로 보여 줬습니다. 하지만 16건을 맞히는 동안 21건을 잘못 알렸습니다. 확률을 보여 주는 방식을 포기하고, 사람이 직접 판단할 수 있도록 실제 글과 검색량 변화를 함께 보여 주는 화면으로 바꿨습니다.",
+          "처음에는 유행할 확률을 숫자로 보여 줬습니다. 하지만 약 15건을 맞히는 동안 약 20건을 잘못 알렸습니다. 확률을 보여 주는 방식을 포기하고, 사람이 직접 판단할 수 있도록 실제 글과 검색량 변화를 함께 보여 주는 화면으로 바꿨습니다.",
         ],
       },
       {
@@ -198,7 +198,7 @@ export const projects: Project[] = [
         body: [
           "겹겹이 찹쌀떡은 10월 27일에 처음 찾았고, 한 달이 지나기 전에 검색량이 떡볶이와 비슷한 수준까지 올랐습니다. 회사는 이 소식을 카페 사장님들이 모인 채팅방에 소개했습니다.",
           "결과는 만월회 쇼핑몰의 트렌드 페이지에서 고객에게도 보여 줍니다. 무엇이 뜨는지뿐 아니라 언제 식기 시작하는지도 알려 재료를 많이 사 두는 일을 피하도록 돕는 것이 목표입니다.",
-          "실제로 유행한 디저트 28개를 확인해 보니 27개가 시스템에 등록돼 있었습니다. 디저트 판정에 맞춰 직접 학습시킨 작은 모델은 7배 이상 큰 범용 모델보다 판정 항목 7개 중 6개에서 높은 점수를 받았습니다.",
+          "실제로 유행한 디저트 약 30개를 확인해 보니 대부분 시스템에 등록돼 있었습니다. 디저트 판정에 맞춰 직접 학습시킨 작은 모델은 7배 이상 큰 범용 모델보다 판정 항목 7개 중 6개에서 높은 점수를 받았습니다.",
         ],
       },
     ],
@@ -219,7 +219,7 @@ export const projects: Project[] = [
       {
         type: "image",
         src: "/media/trend-radar.webp",
-        alt: "다크 테마의 트렌드 레이더 화면. 추적 중 10,668개, 주시 330, 유력 15, 유행 5 숫자와 함께 이름별 단계·근거 문장·최근 90일 검색 흐름·떡볶이 대비 검색 배수가 표로 보인다.",
+        alt: "다크 테마의 트렌드 레이더 화면. 추적 중인 이름과 단계별 개수와 함께 이름별 단계·근거 문장·최근 90일 검색 흐름·떡볶이 대비 검색 배수가 표로 보인다.",
         caption: "트렌드 레이더 — 매일 06:00 자동 갱신. 단계·근거 문장·90일 검색 흐름·떡볶이 대비 배수",
       },
       {
@@ -259,7 +259,7 @@ export const projects: Project[] = [
       {
         label: "Decision",
         body: [
-          "처음에는 예측한 날짜와 실제 주문일의 차이를 줄이는 데 집중했습니다. 그런데 예측이 빗나간 323건을 살펴보니 309건은 실제 주문일보다 이른 날짜를 예측한 경우였습니다. 조금 이른 알림은 나중에 주문하면 그만이지만, 이미 재료가 떨어진 뒤에 오는 알림은 쓸모가 없습니다. 둘을 똑같은 실수로 셀 수 없다고 보고, 날짜를 정확히 맞히는 것보다 늦지 않게 알리는 것을 더 중요한 기준으로 삼았습니다.",
+          "처음에는 예측한 날짜와 실제 주문일의 차이를 줄이는 데 집중했습니다. 그런데 예측이 빗나간 약 320건을 살펴보니 그중 약 310건은 실제 주문일보다 이른 날짜를 예측한 경우였습니다. 조금 이른 알림은 나중에 주문하면 그만이지만, 이미 재료가 떨어진 뒤에 오는 알림은 쓸모가 없습니다. 둘을 똑같은 실수로 셀 수 없다고 보고, 날짜를 정확히 맞히는 것보다 늦지 않게 알리는 것을 더 중요한 기준으로 삼았습니다.",
           "매장 유형마다 다른 모델을 쓰는 방법도 만들어 봤습니다. 일부 매장에서는 늦은 알림이 15.2%에서 0.8%로 줄었지만, 전체로 보면 거의 차이가 없었습니다. 일부의 개선을 포기하고 관리하기 쉬운 모델 하나를 골랐습니다.",
         ],
       },
@@ -303,13 +303,13 @@ export const projects: Project[] = [
       {
         type: "image",
         src: "/media/reorder-grafana-bench.webp",
-        alt: "Grafana 모델 벤치마크 대시보드. 같은 검증 1,196건에서 단순 기준, 전체 이력, 최근 가중치, XGBoost 후보를 비교한 표와 그래프.",
-        caption: "모델 벤치마크 — 같은 검증 1,196건에서 기준·전체 이력·최근 가중치·XGBoost 비교",
+        alt: "Grafana 모델 벤치마크 대시보드. 같은 검증 약 1,200건에서 단순 기준, 전체 이력, 최근 가중치, XGBoost 후보를 비교한 표와 그래프.",
+        caption: "모델 벤치마크 — 같은 검증 약 1,200건에서 기준·전체 이력·최근 가중치·XGBoost 비교",
       },
       {
         type: "image",
         src: "/media/reorder-grafana-final.webp",
-        alt: "Grafana 최종 시험 대시보드. 후보를 고정한 뒤 처음 보는 기간 786건으로 평가한 지표 표, 날짜별 오차 그래프, 구매 이력 집단별 약점 표.",
+        alt: "Grafana 최종 시험 대시보드. 후보를 고정한 뒤 처음 보는 기간 약 800건으로 평가한 지표 표, 날짜별 오차 그래프, 구매 이력 집단별 약점 표.",
         caption: "최종 시험 — 후보 고정 후 처음 보는 기간으로 평가, 집단별 약점까지 공개",
       },
       {
@@ -428,7 +428,7 @@ export const projects: Project[] = [
         label: "Result",
         body: [
           "iOS·Android 정식 출시 후 버전별 업데이트 운영 (Flutter 테스트 130여 개)",
-          "피자설기에서 과일모찌 140곳·버터떡 108곳·두쫀쿠 251곳 등으로 디저트 카테고리 확장",
+          "피자설기에서 과일모찌 약 140곳·버터떡 약 110곳·두쫀쿠 약 250곳 등으로 디저트 카테고리 확장",
           "Trend Radar(PRJ-01)가 찾은 유행 디저트를 지도로 바로 확장하는 흐름으로 연결",
         ],
       },
@@ -491,8 +491,8 @@ export const projects: Project[] = [
       {
         label: "Decision",
         body: [
-          "일부 상품을 함께 주문하면 배송비가 두 번 계산된다는 제보를 동료 매니저에게 받았습니다. 확인해 보니 배송 설정이 빠진 다른 상품에서도 같은 문제가 생길 수 있었습니다.",
-          "상품마다 빠진 설정을 채우는 대신, 설정이 없는 상품은 기본 배송으로 묶어 계산하도록 바꿨습니다. 앞으로 같은 실수가 생겨도 배송비가 두 번 붙지 않습니다. 고친 뒤에는 앱의 배송비가 오픈을 준비 중인 자사몰의 계산 결과와 같은지 두 차례 비교했습니다.",
+          "배송비가 맞지 않게 계산되는 상품이 있다는 제보를 동료 매니저에게 받았습니다. 확인해 보니 배송 설정이 빠진 다른 상품에서도 같은 문제가 생길 수 있었습니다.",
+          "상품마다 빠진 설정을 채우는 대신, 설정이 없는 상품은 기본 배송으로 묶어 계산하도록 바꿨습니다. 앞으로 설정이 빠져도 배송비가 맞게 계산됩니다. 고친 뒤에는 앱의 배송비가 오픈을 준비 중인 자사몰의 계산 결과와 같은지 두 차례 비교했습니다.",
         ],
       },
       {
@@ -504,7 +504,7 @@ export const projects: Project[] = [
       {
         label: "Incidents",
         body: [
-          "웹에서 쓴 적립금이 앱에 늦게 반영돼 주문이 자동으로 취소되는 문제가 있었습니다. 복사해 둔 값 대신 결제하는 순간의 실제 잔액을 확인하도록 고쳤습니다. 이 일은 웹과 앱의 데이터를 한곳에 모아야 하는 이유이기도 합니다.",
+          "웹과 앱 어디서 적립금을 쓰더라도 같은 잔액이 보이도록 개선했습니다. 복사해 둔 값 대신 결제하는 순간의 실제 잔액을 확인합니다. 이 일은 웹과 앱의 데이터를 한곳에 모아야 하는 이유이기도 합니다.",
           "iPhone에서 생체인증 결제가 되지 않을 때는 진단용 앱을 따로 만들어 원인을 좁혔습니다. 앱이 결제 화면을 여는 방식과 결제 SDK 버전이 문제였고, 두 가지를 모두 고쳐 해결했습니다.",
         ],
       },
@@ -1017,9 +1017,9 @@ export const cv = {
       sub: "Next.js, TypeScript, Rust, PostgreSQL, GCP, Toss Payments · Pre-launch",
       period: "Nov 2026 – Present",
       bullets: [
-        "Took over a colleague's foundation for bringing members, orders, and rewards from a hosted store into one company-run order system shared by web and app; compared 9 policy areas and triaged 156 gaps before adding new features",
+        "Took over a colleague's foundation for bringing members, orders, and rewards from a hosted store into one company-run order system shared by web and app; compared 9 policy areas and triaged 150+ gaps before adding new features",
         "Reconciled every migrated reward balance against the source, traced mismatches to late-arriving history the balance rule had skipped, and reduced them to 0",
-        "Completed two error-free cutover rehearsals with 187 passing integration tests; designed a gate where AI models review each other's changes before deploy",
+        "Completed two error-free cutover rehearsals with 180+ passing integration tests; designed a gate where AI models review each other's changes before deploy",
       ],
     },
     {
@@ -1027,9 +1027,9 @@ export const cv = {
       sub: "Flutter, Firebase Cloud Functions, Toss Payments, Toss BrandPay",
       period: "Sep 2026 – Present",
       bullets: [
-        "Took over a live app and own it from requirements to release; traced a reported duplicate shipping charge to missing product settings, fixed the rule, and confirmed zero difference on app-sold products against the new store's quotes",
+        "Took over a live app and own it from requirements to release; traced a reported shipping-fee mismatch to missing product settings, fixed the rule, and confirmed zero difference on app-sold products against the new store's quotes",
         "Shipped live Toss payments, saved-card checkout, and Face ID / fingerprint payment; average daily orders on Nov 1–13, 2026 were about 4x October's, from an early-stage base",
-        "Resolved production incidents including orders auto-canceled by stale reward balances and missing deployment variables",
+        "Made checkout verify live reward balances and resolved production issues such as missing deployment variables",
       ],
     },
     {
@@ -1161,9 +1161,9 @@ export const cvKo: Cv = {
       period: "2026.11 – 현재",
       bullets: [
         "외부 업체의 쇼핑몰에 있던 회원·주문·적립금을 회사가 직접 관리하는 주문 시스템으로 이전. 동료가 개발하던 프로젝트를 이어받음",
-        "기존 운영 정책을 9개 영역으로 나눠 비교하고, 다르게 동작하는 항목 156건을 찾아 우선순위 결정",
+        "기존 운영 정책을 9개 영역으로 나눠 비교하고, 다르게 동작하는 항목 150여 건을 찾아 우선순위 결정",
         "옮긴 적립금을 기존 잔액과 전부 대조하고, 나중에 들어온 내역이 계산에서 빠지던 조건을 고쳐 모든 잔액 일치 확인",
-        "전환 리허설 2회 완료, 단위 테스트 435개와 주문·결제·환불 통합 테스트 187개 통과",
+        "전환 리허설 2회 완료, 단위 테스트 430여 개와 주문·결제·환불 통합 테스트 180여 개 통과",
         "AI가 작성한 코드를 다른 AI 모델이 검토하고, 통과하지 못하면 커밋과 배포를 막는 절차 설계. 결제와 운영 정책은 사람이 결정",
       ],
     },
@@ -1172,9 +1172,9 @@ export const cvKo: Cv = {
       sub: "Flutter, Firebase Cloud Functions, Toss Payments, Toss BrandPay",
       period: "2026.09 – 현재",
       bullets: [
-        "운영 중인 앱을 이어받아 요구사항 정리부터 출시까지 담당. 배송비가 두 번 계산된다는 제보의 원인을 찾아 서버 계산 방식을 고치고, 앱 판매 상품의 배송비가 자사몰과 모두 일치하는 것을 확인",
+        "운영 중인 앱을 이어받아 요구사항 정리부터 출시까지 담당. 배송비가 맞지 않는다는 제보의 원인을 찾아 서버 계산 방식을 고치고, 앱 판매 상품의 배송비가 자사몰과 모두 일치하는 것을 확인",
         "저장 카드 바로결제와 지문·Face ID 결제 출시. 2026년 11월 1~13일 하루 평균 주문이 10월의 약 4배로 증가(초기 단계)",
-        "적립금이 늦게 반영돼 주문이 자동 취소되던 문제, 배포 환경변수 누락, iOS 생체인증 결제 오류의 원인을 찾아 해결",
+        "결제할 때 실제 적립금 잔액을 확인하도록 개선하고, 배포 환경변수 누락과 iOS 생체인증 결제 오류의 원인을 찾아 해결",
       ],
     },
     {
@@ -1194,7 +1194,7 @@ export const cvKo: Cv = {
       bullets: [
         "네이버 블로그·카페, Instagram, YouTube(한·영·일·중), 커뮤니티 등 6개 소스의 글 약 15만 건을 다루는 일일 파이프라인을 구축하고, 로컬 LLM으로 새 음식 이름을 뽑아 검색량 변화로 유행 신호 탐지",
         "교사 모델의 라벨과 판단 이유로 Qwen3-4B를 증류(Distilling Step-by-Step, LoRA SFT). 7.5배 작은 모델이 30B 범용 모델을 판정 7개 항목 중 6개에서 앞섬(음식 F1 0.905 → 0.947, 카페 적합 F1 0.846 → 0.942), 추출 F1 0.654 → 0.747",
-        "사내 GPU에서 vLLM 컨테이너 4종을 필요할 때만 띄워 외부 LLM API 비용 0원으로 운영. 5건 이상 언급된 이름의 98%를 포착하고 실제로 유행한 28개 중 27개 등록",
+        "사내 GPU에서 vLLM 컨테이너 4종을 필요할 때만 띄워 외부 LLM API 비용 0원으로 운영. 5건 이상 언급된 이름의 98%를 포착하고 실제로 유행한 약 30개 중 대부분 등록",
         "검색량 변화 기반 분류기로 시간 기준 홀드아웃 AUC 0.839 달성(단순 증가율 0.656). 잘못된 별칭으로 검색량이 25배 부풀려진 문제를 추적한 뒤 근거 문장 확인, 별칭 검증, 일일 이상 탐지 추가",
       ],
     },
