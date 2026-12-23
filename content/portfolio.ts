@@ -237,7 +237,7 @@ export const projects: Project[] = [
     media: [
       {
         type: "image",
-        src: "/media/trend-radar.webp",
+        src: "/media/trend-radar-masked.webp",
         alt: "다크 테마의 트렌드 레이더 화면. 추적 중인 이름과 단계별 개수와 함께 이름별 단계·근거 문장·최근 90일 검색 흐름·떡볶이 대비 검색 배수가 표로 보인다.",
         caption: "트렌드 레이더 — 매일 06:00 자동 갱신. 단계·근거 문장·90일 검색 흐름·떡볶이 대비 배수",
       },
@@ -255,7 +255,7 @@ export const projects: Project[] = [
       },
       {
         type: "image",
-        src: "/media/trend-grafana.webp",
+        src: "/media/trend-grafana-masked.webp",
         alt: "Grafana 운영 대시보드. 일일 파이프라인 종료 코드, 소요 시간, 소스별 수집 문서 수, 단계별 항목 수, 외부 API 호출량, 로컬 LLM 처리량과 지연 패널.",
         caption: "Grafana 운영 화면 — 파이프라인 단계별 지표와 vLLM 처리량·지연",
       },
@@ -328,25 +328,25 @@ export const projects: Project[] = [
     media: [
       {
         type: "image",
-        src: "/media/reorder-grafana-bench.webp",
+        src: "/media/reorder-grafana-bench-masked.webp",
         alt: "Grafana 모델 벤치마크 대시보드. 같은 검증 약 1,200건에서 단순 기준, 전체 이력, 최근 가중치, XGBoost 후보를 비교한 표와 그래프.",
         caption: "모델 벤치마크 — 같은 검증 약 1,200건에서 기준·전체 이력·최근 가중치·XGBoost 비교",
       },
       {
         type: "image",
-        src: "/media/reorder-grafana-final.webp",
+        src: "/media/reorder-grafana-final-masked.webp",
         alt: "Grafana 최종 시험 대시보드. 후보를 고정한 뒤 처음 보는 기간 약 800건으로 평가한 지표 표, 날짜별 오차 그래프, 구매 이력 집단별 약점 표.",
         caption: "최종 시험 — 후보 고정 후 처음 보는 기간으로 평가, 집단별 약점까지 공개",
       },
       {
         type: "image",
-        src: "/media/reorder-baseline-xgb.webp",
+        src: "/media/reorder-baseline-xgb-masked.webp",
         alt: "기준 모델 8.44일과 XGBoost 5.56일의 재구매일 MAE를 비교한 막대 그래프",
         caption: "예측일과 실제 주문일의 평균 차이. 단순한 방식 8.44일, 최종 모델 5.56일",
       },
       {
         type: "image",
-        src: "/media/reorder-ratchet.webp",
+        src: "/media/reorder-ratchet-masked.webp",
         alt: "v7과 v8 래칫 보정의 n번째 놓침 건수를 비교한 막대 그래프. v8에서 두 번째·세 번째 놓침이 크게 줄었다.",
         caption: "빗나간 기록을 반영한 뒤 같은 재료를 두 번째로 놓친 경우가 절반 이하로 감소",
       },
@@ -506,7 +506,7 @@ export const projects: Project[] = [
       },
       {
         type: "image",
-        src: "/media/dessertmap-admin.webp",
+        src: "/media/dessertmap-admin-masked.webp",
         alt: "디저트맵 관리자 웹의 수집 내역 화면. 검색 결과 1700, 매장 연결 1326, 새 판매처 후보 23 수치와 수집 목록.",
         caption: "관리자 웹 — 수집 내역과 판매처 후보 검수",
       },
@@ -924,7 +924,7 @@ export const experience: Experience[] = [
   },
   {
     org: "42 Wolfsburg SEA:ME",
-    program: "차량용 소프트웨어 연구 과정 · 폭스바겐코리아 후원",
+    program: "연구원 · 차량용 소프트웨어 · 폭스바겐코리아 후원",
     period: "2026.01 — 2026.09",
     location: "볼프스부르크, 독일",
     bullets: [
@@ -1102,7 +1102,7 @@ export const cv = {
       ],
     },
     {
-      title: "42 Wolfsburg SEA:ME · Automotive Software Research Program",
+      title: "42 Wolfsburg SEA:ME · Researcher, Automotive Software",
       sub: "Sponsored by Volkswagen Korea · Wolfsburg, Germany",
       period: "Jan 2026 – Sep 2026",
       bullets: [
@@ -1255,7 +1255,7 @@ export const cvKo: Cv = {
       ],
     },
     {
-      title: "42 Wolfsburg SEA:ME · 차량용 소프트웨어 연구 과정",
+      title: "42 Wolfsburg SEA:ME · 연구원 (차량용 소프트웨어)",
       sub: "폭스바겐코리아 후원 · 독일 볼프스부르크",
       period: "2026.01 – 2026.09",
       bullets: ["Raspberry Pi 4 한 대로 동작하는 디지털 콕핏(Xen, Yocto, Qt/QML, CAN)과 아우토반 트럭 주차 예측 프로토타입 개발"],
