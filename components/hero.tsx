@@ -6,7 +6,7 @@ import { Intro } from "./intro";
 
 export function Hero() {
   const app = mainProjects.find((project) => project.slug === "manwol-check")!;
-  const [shop, , recipe] = app.media;
+  const [home, , , cart] = app.media;
 
   return (
     <Intro>
@@ -28,13 +28,13 @@ export function Hero() {
             <path pathLength="1" d="M2 49C42 1 114 0 174 25" />
             <path pathLength="1" d="M156 3l18 22-28 7" />
           </svg>
-          {[recipe, shop].map((item) => (
+          {[home, cart].map((item) => (
             <div className="device" key={item.src}>
               <Image
                 src={item.src}
                 alt={item.alt}
-                width={737}
-                height={1600}
+                width={900}
+                height={1948}
                 sizes="(max-width: 820px) 35vw, 18vw"
                 loading="eager"
               />

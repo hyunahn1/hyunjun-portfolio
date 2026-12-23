@@ -467,6 +467,44 @@ a.text-link:is(:hover, :focus-visible),
 .is-three .work-result { margin-bottom: 1rem; }
 .is-three .text-link { margin-top: auto; }
 
+/* 스크롤 효과. 글은 숨기지 않으며, 지원하지 않는 브라우저에서는 멈춘 화면 그대로 보인다. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .statement { view-timeline: --statement; }
+    .statement span {
+      color: transparent;
+      background: linear-gradient(90deg, var(--color-signal) 50%, #7488df 50%) 100% 0 / 200% 100%;
+      background-clip: text;
+      animation: fill-text linear both;
+      animation-timeline: --statement;
+      animation-range: entry 70% cover 62%;
+    }
+
+    .work-cover {
+      animation: settle-cover linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+
+    /* 남색 면이 앞 묶음을 덮으며 올라온다. */
+    #projects { timeline-scope: --other-work; }
+    .other-work {
+      position: relative;
+      z-index: 1;
+      view-timeline: --other-work;
+    }
+    .company-block {
+      animation: sink linear both;
+      animation-timeline: --other-work;
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@keyframes fill-text { to { background-position: 0 0; } }
+@keyframes settle-cover { from { transform: scale(.9); } }
+@keyframes sink { to { transform: translateY(24svh); } }
+
 /* 경력과 이력 */
 .content-section {
   display: grid;

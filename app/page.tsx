@@ -29,7 +29,7 @@ export default function Home() {
       <main id="top">
         <Hero />
         <div className="statement">
-          <p className="wrap">{profile.statement}</p>
+          <p className="wrap"><span>{profile.statement}</span></p>
         </div>
         <FeaturedWork projects={mainProjects} others={otherProjects} />
 

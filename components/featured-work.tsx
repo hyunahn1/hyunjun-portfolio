@@ -14,7 +14,7 @@ export function FeaturedWork({
 }) {
   return (
     <section id="projects" aria-labelledby="featured-title">
-      <div className="wrap">
+      <div className="wrap company-block">
         <div className="featured-heading">
           <h2 id="featured-title">재료를 찾고, 주문하기까지</h2>
           <p>
