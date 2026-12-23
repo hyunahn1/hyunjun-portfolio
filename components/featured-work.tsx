@@ -1,52 +1,69 @@
 import Image from "next/image";
-import { CaseStudy } from "@/components/case-study";
+import Link from "next/link";
 import type { Project } from "@/content/portfolio";
 
-export function FeaturedWork({ projects }: { projects: Project[] }) {
+/** 첫 페이지에서는 훑어볼 만큼만 보여주고, 자세한 내용은 /work/<slug> 로 보낸다. */
+export function FeaturedWork({
+  projects,
+  others,
+}: {
+  projects: Project[];
+  others: Project[];
+}) {
   return (
-    <section
-      id="projects"
-      className="featured-work"
-      aria-labelledby="featured-title"
-    >
+    <section id="projects" className="featured-work" aria-labelledby="featured-title">
       <div className="featured-heading" data-reveal="heading">
-        <h2 id="featured-title">대표 프로젝트 세 가지.</h2>
+        <h2 id="featured-title">재료를 찾고, 주문하기까지</h2>
         <p>
-          앱 결제와 장애 대응, 트렌드 예측 AI, 아우토반 주차 예측까지 제가
-          중심이 되어 만든 일입니다.
+          만월회에서 맡은 일입니다. 카페 사장님이 메뉴를 고르고 재료를 주문하는
+          과정을 네 프로젝트로 잇고 있습니다.
         </p>
       </div>
+      <WorkCards projects={projects} className="work-grid" />
 
-      {projects.map((project) => {
-        const image = project.media[0];
-        const outcome = project.spec.find((row) => row.label === "Result")
-          ?.body[0];
-
-        return (
-          <article key={project.code} id={`project-${project.code.toLowerCase()}`}>
-            <div className="work-pin" data-pin>
-              <div className="work-stage">
-                <div className="work-media">
-                  {image && image.type === "image" && (
-                    <Image
-                      src={image.src}
-                      alt={image.alt}
-                      fill
-                      sizes="100vw"
-                      className="work-image"
-                    />
-                  )}
-                </div>
-                <div className="work-copy">
-                  <h3>{project.title}</h3>
-                  {outcome && <p>{outcome}</p>}
-                </div>
-              </div>
-            </div>
-            <CaseStudy project={project} />
-          </article>
-        );
-      })}
+      <div className="featured-heading" data-reveal="heading">
+        <h2>자동차와 지도까지</h2>
+        <p>
+          독일에서 공부하며 만든 트럭 주차 예측과 자동차 화면, 혼자 기획해
+          출시한 지도 앱입니다.
+        </p>
+      </div>
+      <WorkCards projects={others} className="work-grid is-three" />
     </section>
+  );
+}
+
+function WorkCards({ projects, className }: { projects: Project[]; className: string }) {
+  return (
+    <ul className={className}>
+      {projects.map(
+        (project) =>
+          project.card && (
+            <li key={project.code} data-reveal="body">
+              <Link href={`/work/${project.slug}`} className="work-card">
+                <div className={`work-cover ${project.card.photo ? "is-photo" : ""}`}>
+                  {project.card.cover.map((index) => {
+                    const media = project.media[index];
+                    return (
+                      <div key={media.src}>
+                        <Image
+                          src={media.src}
+                          alt={media.alt}
+                          fill
+                          sizes="(min-width: 900px) 45vw, 92vw"
+                        />
+                      </div>
+                    );
+                  })}
+                </div>
+                <h3>{project.card.name}</h3>
+                <p>{project.card.text}</p>
+                <p className="work-result">{project.card.result}</p>
+                <span className="work-more">자세히 보기</span>
+              </Link>
+            </li>
+          ),
+      )}
+    </ul>
   );
 }

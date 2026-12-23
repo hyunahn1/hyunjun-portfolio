@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { MediaGallery } from "@/components/media-gallery";
 import { PayDemo } from "@/components/pay-demo";
 import { SPEC_LABEL } from "@/components/project-block";
 import { withoutCode, type Project } from "@/content/portfolio";
@@ -9,6 +10,10 @@ export function CaseStudy({ project }: { project: Project }) {
     (_, i) => project.stage?.[i] ?? Math.min(i, project.media.length - 1),
   );
   const panels = [...new Set(shots)];
+  // 글 옆에 나오지 않은 사진과 영상은 끝에 모아 보여준다.
+  const rest = project.media.filter(
+    (item, i) => !shots.includes(i) && !item.coverOnly,
+  );
 
   return (
     <div className="case" data-case>
@@ -16,6 +21,7 @@ export function CaseStudy({ project }: { project: Project }) {
         {project.overview}
       </p>
       <p className="case-org">{project.org}</p>
+      {project.card && <p className="case-result">{project.card.result}</p>}
 
       <div className="case-grid">
         <div className="case-stage">
@@ -52,7 +58,7 @@ export function CaseStudy({ project }: { project: Project }) {
         <div>
           {project.spec.map((row, i) => (
             <section key={row.label} className="case-step" data-shot={shots[i]}>
-              <h4 data-reveal="row">{SPEC_LABEL[row.label] ?? row.label}</h4>
+              <h2 data-reveal="row">{SPEC_LABEL[row.label] ?? row.label}</h2>
               <div data-reveal="body">
                 {row.body.length === 1 ? (
                   <p className="prose-ko">{withoutCode(row.body[0])}</p>
@@ -83,6 +89,12 @@ export function CaseStudy({ project }: { project: Project }) {
           )}
         </div>
       </div>
+
+      {rest.length > 0 && (
+        <div className="project-gallery">
+          <MediaGallery items={rest} />
+        </div>
+      )}
     </div>
   );
 }

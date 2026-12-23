@@ -19,13 +19,13 @@ const paperlogy = localFont({
 });
 
 const description =
-  "역사학을 전공하고 42에서 시스템 프로그래밍을 공부한 AI 엔지니어 안현준의 포트폴리오입니다.";
+  "개인 카페가 쓰는 매장 운영 앱과 주문 시스템을 만드는 개발자 안현준의 포트폴리오입니다.";
 
 export const metadata: Metadata = {
-  title: "안현준 | AI / ML Engineer",
+  title: "안현준 | Forward Deployed Engineer",
   description,
   openGraph: {
-    title: "안현준 | AI / ML Engineer",
+    title: "안현준 | Forward Deployed Engineer",
     description,
     locale: "ko_KR",
     type: "website",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" className={`${suit.variable} ${paperlogy.variable} h-full antialiased`}>
+    <html lang="ko" data-scroll-behavior="smooth" className={`${suit.variable} ${paperlogy.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

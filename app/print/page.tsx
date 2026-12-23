@@ -9,9 +9,11 @@ import {
   curriculumIntro,
   education,
   experience,
+  flow,
   links,
   mainProjects,
   otherProjects,
+  type Project,
   profile,
   skills,
   withoutCode,
@@ -103,81 +105,19 @@ export default function PrintPage() {
       </header>
 
       <Section title="대표 프로젝트">
+        <p className="prose-ko mt-3 text-[9.5pt] leading-[1.6]">
+          {flow.map((step) => `${step.text}(${step.name})`).join(", ")}.
+        </p>
         <div className="mt-5 space-y-9">
           {/* 프로젝트 한 건이 한 쪽을 넘기므로 통째로 avoid-break 하지 않는다.
               대신 제목·스펙 행·사진 묶음처럼 작은 단위만 쪼개지지 않게 막는다. */}
-          {mainProjects.map((project) => (
-            <article key={project.code}>
-              <div className="avoid-break">
-                <h3 className="display text-[15pt]">{project.title}</h3>
-                <p className="mt-1 text-[8.5pt] font-medium">{project.titleEn}</p>
-                <p className="text-[8.5pt] font-medium">{project.org}</p>
-                <p className="prose-ko mt-2.5 text-[9.5pt] leading-[1.6]">
-                  {project.overview}
-                </p>
-              </div>
-
-              <dl className="mt-3">
-                {project.spec.map((row) => (
-                  <div
-                    key={row.label}
-                    className="avoid-break grid grid-cols-[24mm_1fr] gap-x-4 border-t border-line py-2"
-                  >
-                    <dt className="prose-ko text-[9pt] font-bold">
-                      {SPEC_LABEL[row.label] ?? row.label}
-                    </dt>
-                    <dd className="prose-ko text-[9pt] leading-[1.55]">
-                      {row.body.length === 1 ? (
-                        withoutCode(row.body[0])
-                      ) : (
-                        <Bullets items={row.body} />
-                      )}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-
-              <p className="border-t border-line pt-2 text-[8.5pt] font-medium leading-[1.6]">
-                {project.stack.join(", ")}
-              </p>
-
-              {project.media.length > 0 && (
-                <div className="avoid-break mt-3 flex flex-wrap gap-3">
-                  {project.media.map((item) => (
-                    <figure key={item.src} className={item.portrait ? "w-[38mm]" : "w-[54mm]"}>
-                      <img
-                        src={printSrc(
-                          item.type === "video" ? (item.poster ?? item.src) : item.src,
-                        )}
-                        alt={item.alt}
-                        className={`w-full rounded-[2px] border border-line bg-panel object-contain ${
-                          item.portrait ? "h-[50mm]" : "h-[40mm]"
-                        }`}
-                      />
-                      <figcaption className="prose-ko mt-1 text-[8pt] leading-[1.45]">
-                        {item.caption}
-                      </figcaption>
-                    </figure>
-                  ))}
-                </div>
-              )}
-            </article>
-          ))}
+          <ProjectArticles projects={mainProjects} />
         </div>
       </Section>
 
-      <Section title="그 외 프로젝트">
-        <div className="mt-3">
-          {otherProjects.map((project) => (
-            <div key={project.code} className="avoid-break border-t border-line py-3 first:border-t-0">
-              <h3 className="text-[11pt] font-bold">{project.title}</h3>
-              <p className="text-[8.5pt] font-medium">{project.org}</p>
-              <p className="prose-ko mt-1.5 text-[9pt] leading-[1.55]">{project.overview}</p>
-              <p className="mt-1 text-[8.5pt] font-medium leading-[1.55]">
-                {project.stack.join(", ")}
-              </p>
-            </div>
-          ))}
+      <Section title="다른 분야의 프로젝트">
+        <div className="mt-5 space-y-9">
+          <ProjectArticles projects={otherProjects} />
         </div>
       </Section>
 
@@ -191,6 +131,33 @@ export default function PrintPage() {
                 {job.location && `, ${job.location}`}
               </p>
               <Bullets items={job.bullets} />
+            </Row>
+          ))}
+        </div>
+      </Section>
+
+      <Section title="학업 및 교육 활동">
+        <div className="mt-3">
+          {education.map((item) => (
+            <Row key={item.school} left={item.period}>
+              <h3 className="text-[10pt] font-bold">{item.school}</h3>
+              <p className="text-[8.5pt] font-medium">{item.detail}</p>
+              {item.bullets?.map((line) => (
+                <p key={line} className="prose-ko mt-1 text-[9pt] leading-[1.55]">{line}</p>
+              ))}
+            </Row>
+          ))}
+        </div>
+      </Section>
+
+      <Section title="42 과제">
+        <p className="prose-ko mt-3 max-w-[160mm] text-[9pt] leading-[1.6]">{curriculumIntro}</p>
+        <div className="mt-3">
+          {curriculum.map((group) => (
+            <Row key={group.group} left={group.group}>
+              <p className="prose-ko text-[9pt] leading-[1.6]">
+                {group.items.map((c) => `${c.name} (${c.ko})`).join(", ")}
+              </p>
             </Row>
           ))}
         </div>
@@ -238,44 +205,6 @@ export default function PrintPage() {
         </div>
       </Section>
 
-      <Section title="42 과제">
-        <p className="prose-ko mt-3 max-w-[160mm] text-[9pt] leading-[1.6]">{curriculumIntro}</p>
-        <div className="mt-3">
-          {curriculum.map((group) => (
-            <div key={group.group} className="avoid-break border-t border-line py-3">
-              <h3 className="text-[10pt] font-bold">{group.group}</h3>
-              <div className="mt-2 grid grid-cols-2 gap-x-8 gap-y-3">
-                {group.items.map((course) => (
-                  <div key={course.name} className="avoid-break">
-                    <h4 className="flex flex-wrap items-baseline gap-x-2">
-                      <span className="text-[9.5pt] font-bold">{course.name}</span>
-                      <span className="text-[8.5pt] font-medium">{course.ko}</span>
-                    </h4>
-                    <p className="prose-ko mt-1 text-[8.5pt] leading-[1.5]">
-                      {withoutCode(course.desc)}
-                    </p>
-                    <p className="mt-1 text-[8pt] font-medium leading-[1.5]">
-                      {course.learned.join(", ")}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section title="학력">
-        <div className="mt-3">
-          {education.map((item) => (
-            <Row key={item.school} left={item.period}>
-              <h3 className="text-[10pt] font-bold">{item.school}</h3>
-              <p className="text-[8.5pt] font-medium">{item.detail}</p>
-            </Row>
-          ))}
-        </div>
-      </Section>
-
       <div className="avoid-break">
         <Section title="소개">
           <div className="mt-4 space-y-3">
@@ -288,5 +217,69 @@ export default function PrintPage() {
         </Section>
       </div>
     </main>
+  );
+}
+
+function ProjectArticles({ projects }: { projects: Project[] }) {
+  return (
+    <>
+      {projects.map((project) => (
+        <article key={project.code}>
+          <div className="avoid-break">
+            <h3 className="display text-[15pt]">{project.title}</h3>
+            <p className="mt-1 text-[8.5pt] font-medium">{project.titleEn}</p>
+            <p className="text-[8.5pt] font-medium">{project.org}</p>
+            <p className="prose-ko mt-2.5 text-[9.5pt] leading-[1.6]">
+              {project.overview}
+            </p>
+          </div>
+
+          <dl className="mt-3">
+            {project.spec.map((row) => (
+              <div
+                key={row.label}
+                className="avoid-break grid grid-cols-[24mm_1fr] gap-x-4 border-t border-line py-2"
+              >
+                <dt className="prose-ko text-[9pt] font-bold">
+                  {SPEC_LABEL[row.label] ?? row.label}
+                </dt>
+                <dd className="prose-ko text-[9pt] leading-[1.55]">
+                  {row.body.length === 1 ? (
+                    withoutCode(row.body[0])
+                  ) : (
+                    <Bullets items={row.body} />
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <p className="border-t border-line pt-2 text-[8.5pt] font-medium leading-[1.6]">
+            {project.stack.join(", ")}
+          </p>
+
+          {project.media.length > 0 && (
+            <div className="avoid-break mt-3 flex flex-wrap gap-3">
+              {project.media.filter((item) => !item.coverOnly).map((item) => (
+                <figure key={item.src} className={item.portrait ? "w-[38mm]" : "w-[54mm]"}>
+                  <img
+                    src={printSrc(
+                      item.type === "video" ? (item.poster ?? item.src) : item.src,
+                    )}
+                    alt={item.alt}
+                    className={`w-full rounded-[2px] border border-line bg-panel object-contain ${
+                      item.portrait ? "h-[50mm]" : "h-[40mm]"
+                    }`}
+                  />
+                  <figcaption className="prose-ko mt-1 text-[8pt] leading-[1.45]">
+                    {item.caption}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
+        </article>
+      ))}
+    </>
   );
 }
