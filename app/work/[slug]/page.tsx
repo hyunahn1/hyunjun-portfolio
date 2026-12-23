@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CaseStudy } from "@/components/case-study";
-import { ScrollMotion } from "@/components/scroll-motion";
+import { Arrow } from "@/components/arrow";
 import { SiteHeader } from "@/components/site-header";
 import { mainProjects, otherProjects, profile } from "@/content/portfolio";
+
+type WorkProps = { params: Promise<{ slug: string }> };
 
 const works = [...mainProjects, ...otherProjects];
 
@@ -16,7 +18,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({
   params,
-}: PageProps<"/work/[slug]">): Promise<Metadata> {
+}: WorkProps): Promise<Metadata> {
   const { slug } = await params;
   const project = works.find((item) => item.slug === slug);
   if (!project?.card) return {};
@@ -28,7 +30,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function WorkPage({ params }: PageProps<"/work/[slug]">) {
+export default async function WorkPage({ params }: WorkProps) {
   const { slug } = await params;
   const index = works.findIndex((item) => item.slug === slug);
   if (index < 0) notFound();
@@ -37,19 +39,19 @@ export default async function WorkPage({ params }: PageProps<"/work/[slug]">) {
 
   return (
     <>
-      <ScrollMotion />
-      <SiteHeader solid />
-      <main id="top" className="flex-1">
+      <SiteHeader detail />
+      <main id="top" className="wrap">
         <div className="work-head">
           <Link href="/#projects" className="text-link">
-            전체 프로젝트
+            <Arrow /> 전체 프로젝트
           </Link>
           <h1>{project.title}</h1>
+          <p>{project.org}</p>
         </div>
         <CaseStudy project={project} />
         <Link href={`/work/${next.slug}`} className="work-next">
           <span>다음 프로젝트</span>
-          <strong>{next.card?.name}</strong>
+          <strong>{next.card?.name} <Arrow /></strong>
         </Link>
       </main>
     </>

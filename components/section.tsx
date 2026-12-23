@@ -8,11 +8,11 @@ type Props = {
 
 export function Section({ id, ko, children }: Props) {
   return (
-    <section id={id} className="content-section scroll-mt-24">
-      <h2 className="section-title" data-reveal="side">
-        {ko}
-      </h2>
-      <div className="section-body">{children}</div>
+    <section id={id}>
+      <div className="content-section wrap">
+        <h2 className="section-title">{ko}</h2>
+        <div className="section-body">{children}</div>
+      </div>
     </section>
   );
 }
