@@ -1,10 +1,7 @@
-import Image from "next/image";
+import { Arrow } from "@/components/arrow";
+import { Hero } from "@/components/hero";
 import { FeaturedWork } from "@/components/featured-work";
-import { HeroScene } from "@/components/hero-scene";
-import { IntroLoader } from "@/components/intro-loader";
 import { MediaGallery } from "@/components/media-gallery";
-import { ScrollMotion } from "@/components/scroll-motion";
-import { ScrollStatement } from "@/components/scroll-statement";
 import { Section } from "@/components/section";
 import { SiteHeader } from "@/components/site-header";
 import {
@@ -28,55 +25,18 @@ const section = Object.fromEntries(sections.map((s) => [s.id, s]));
 export default function Home() {
   return (
     <>
-      <IntroLoader />
-      <ScrollMotion />
       <SiteHeader />
-
-      <main id="top" className="flex-1">
-        <div className="hero-pin" data-pin>
-          <section className="hero-shell">
-            <Image
-              src="/media/hero-signal-field.png"
-              alt=""
-              fill
-              priority
-              sizes="100vw"
-              className="hero-art"
-            />
-            <HeroScene />
-            <div className="hero-shade" aria-hidden />
-
-            <div className="hero-inner">
-              <h1 className="hero-title" lang="en" aria-label={profile.headline.join(" ")}>
-                {profile.headline.map((line) => (
-                  <span key={line} className="hero-line">
-                    <span className="hero-line-inner">{line}{" "}</span>
-                  </span>
-                ))}
-              </h1>
-
-              <div className="hero-lower">
-                <p className="hero-intro">{profile.heroIntro}</p>
-                <div className="hero-actions">
-                  <a href="#projects" className="hero-action-primary">
-                    프로젝트 보기
-                  </a>
-                  <a href="#about" className="hero-action-secondary">
-                    소개 보기
-                  </a>
-                </div>
-              </div>
-            </div>
-          </section>
+      <main id="top">
+        <Hero />
+        <div className="statement">
+          <p className="wrap"><span>{profile.statement}</span></p>
         </div>
-
-        <ScrollStatement text={profile.statement} />
         <FeaturedWork projects={mainProjects} others={otherProjects} />
 
         <div className="site-content">
           <Section {...section.experience}>
             {experience.map((job) => (
-              <div key={job.org} className="entry" data-reveal="body">
+              <div key={job.org} className="entry">
                 <div className="entry-key">{job.period}</div>
                 <div>
                   <h3 className="entry-title">{job.org}</h3>
@@ -99,7 +59,7 @@ export default function Home() {
 
           <Section {...section.education}>
             {education.map((item) => (
-              <div key={item.school} className="entry" data-reveal="body">
+              <div key={item.school} className="entry">
                 <div className="entry-key">{item.period}</div>
                 <div>
                   <h3 className="entry-title">{item.school}</h3>
@@ -115,7 +75,7 @@ export default function Home() {
           </Section>
 
           <Section {...section.curriculum}>
-            <p className="prose-ko max-w-[62ch] text-[1.1875rem]" data-reveal="body">
+            <p className="prose-ko max-w-[62ch] text-[1.1875rem]">
               {curriculumIntro}
             </p>
 
@@ -123,14 +83,14 @@ export default function Home() {
               href="https://github.com/hyunahn1"
               target="_blank"
               rel="noreferrer"
-              className="text-link mt-4 inline-block"
+              className="text-link mt-4"
             >
-              GitHub 저장소
+              GitHub 저장소 <Arrow />
             </a>
 
             <div className="mt-10">
               {curriculum.map((group) => (
-                <div key={group.group} className="entry" data-reveal="body">
+                <div key={group.group} className="entry">
                   <div className="entry-key">{group.group}</div>
                   <p className="prose-ko text-[1.0625rem]">
                     {group.items.map((c) => `${c.name} (${c.ko})`).join(", ")}
@@ -143,7 +103,7 @@ export default function Home() {
           <Section {...section.about}>
             <div className="max-w-[62ch] space-y-6">
               {about.map((para) => (
-                <p key={para} className="prose-ko text-[1.1875rem]" data-reveal="body">
+                <p key={para} className="prose-ko text-[1.1875rem]">
                   {para}
                 </p>
               ))}
@@ -152,7 +112,7 @@ export default function Home() {
 
           <Section {...section.skills}>
             {skills.map((group) => (
-              <div key={group.group} className="entry" data-reveal="body">
+              <div key={group.group} className="entry">
                 <div className="entry-key">{group.group}</div>
                 <p className="prose-ko text-[1.0625rem]">{group.items.join(", ")}</p>
               </div>
@@ -161,7 +121,7 @@ export default function Home() {
 
           <Section {...section.awards}>
             {awards.map((award) => (
-              <div key={award.title + award.event} className="entry" data-reveal="body">
+              <div key={award.title + award.event} className="entry">
                 <div className="entry-key">{award.period}</div>
                 <div>
                   <h3 className="entry-title">
@@ -187,7 +147,7 @@ export default function Home() {
           </Section>
 
           <Section {...section.contact}>
-            <p className="display text-[clamp(2rem,4.4vw,3.25rem)]" data-reveal="title">
+            <p className="contact-title">
               <span className="block">궁금한 점이 있으시면</span>
               <span className="block">편하게 연락해 주세요.</span>
             </p>
@@ -201,9 +161,10 @@ export default function Home() {
                     className="contact-link"
                   >
                     <span className="contact-key">{link.label}</span>
-                    <span className="break-all">
+                    <span className="contact-value">
                       {link.href.replace(/^mailto:|^https?:\/\//, "")}
                     </span>
+                    <Arrow />
                   </a>
                 </li>
               ))}
@@ -213,7 +174,7 @@ export default function Home() {
       </main>
 
       <footer className="site-footer">
-        <div className="site-footer-inner">
+        <div className="wrap">
           © {new Date().getFullYear()} {profile.name}
         </div>
       </footer>
